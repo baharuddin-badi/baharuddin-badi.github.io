@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baharuddin Science Hub — Buku, Komik & Video Sains</title>
+<meta name="description" content="Rumah terbitan digital Baharuddin: buku ajar, komik edukasi, dan video pembelajaran statistik & biokimia yang mudah dipahami.">
+<meta name="author" content="Baharuddin">
+<meta name="theme-color" content="#1E4D3B">
+<link rel="canonical" href="https://baharuddin-badi.github.io/">
+
+<!-- Kode thumbnail (pratinjau tautan di WhatsApp, Facebook, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baharuddin Science Hub">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://baharuddin-badi.github.io/">
+<meta property="og:title" content="Baharuddin Science Hub — Buku, Komik & Video Sains">
+<meta property="og:description" content="Buku ajar, komik edukasi, dan video pembelajaran statistik & biokimia. Membuat sains mudah dipahami.">
+<meta property="og:image" content="https://baharuddin-badi.github.io/thumbnail.jpg">
+<meta property="og:image:secure_url" content="https://baharuddin-badi.github.io/thumbnail.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baharuddin Science Hub: sampul buku Statistik Dasar dan seri komik Ramadan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Baharuddin Science Hub — Buku, Komik & Video Sains">
+<meta name="twitter:description" content="Buku ajar, komik edukasi, dan video pembelajaran statistik & biokimia.">
+<meta name="twitter:image" content="https://baharuddin-badi.github.io/thumbnail.jpg">
+<link rel="icon" href="assets/ikon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/ikon.png">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSN0M1W9R8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSN0M1W9R8');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#"><b data-situs="inisial">BS</b><span data-situs="nama">Baharuddin Science Hub</span></a>
+    <nav class="menu" id="menu">
+      <a href="#terbaru">Terbaru</a><a href="#kategori">Kategori</a><a href="#katalog">Katalog</a><a href="#penulis">Penulis</a><a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn btn-acc" href="#kontak">Kirim Naskah</a>
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+
+<!-- SLIDESHOW: diisi dari data/katalog.js (unggulan: true) -->
+<div class="hero" id="hero">
+  <div id="slides"></div>
+  <div class="ctrl">
+    <div class="dots" id="dots"></div>
+    <div class="arrows"><button id="prev" aria-label="Sebelumnya">←</button><button id="next" aria-label="Berikutnya">→</button></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section id="terbaru">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="kicker">Terbit Terbaru</div><h2>Karya yang baru <em>diluncurkan</em></h2></div>
+      <p>Setiap karya disusun dari bahan ajar dan riset, lalu ditelaah ulang sebelum diterbitkan.</p>
+    </div>
+    <div class="grid-new" id="terbaruGrid"></div>
+  </div>
+</section>
+
+<section class="cats" id="kategori">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="kicker">Jelajahi</div><h2>Pilih jenis <em>karya digital</em></h2></div>
+      <p>Buku untuk dibaca tuntas, komik untuk memahami konsep dengan cerita, video untuk belajar cepat.</p></div>
+    <div class="catgrid" id="catGrid"></div>
+  </div>
+</section>
+
+<section id="katalog">
+  <div class="wrap">
+    <div class="head reveal"><div><div class="kicker">Katalog</div><h2>Semua <em>terbitan</em></h2></div></div>
+    <div class="tools reveal">
+      <div class="tabs" id="tabs"></div>
+      <label class="search">⌕ <input id="q" placeholder="Cari judul atau topik…" aria-label="Cari"></label>
+    </div>
+    <div class="grid-cat" id="grid"></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stgrid" id="stats"></div>
+</div>
+
+<section id="penulis">
+  <div class="wrap author">
+    <div class="ph reveal"><div class="im" style="background-image:url(assets/penulis.jpg)"></div></div>
+    <div class="reveal">
+      <div class="kicker">Tentang Penulis</div>
+      <h2>Membuat sains mudah dipahami.</h2>
+      <p>Baharuddin adalah dosen biokimia di Fakultas Kedokteran yang menerjemahkan konsep statistik dan biokimia menjadi buku, komik, dan video pendek — untuk mahasiswa maupun masyarakat umum.</p>
+      <div class="quote">“Ilmu yang baik adalah ilmu yang sampai ke pembacanya.”</div>
+      <a class="btn btn-dark" id="profilBtn" href="#" target="_blank" rel="noopener">Profil resmi →</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="kontak">
+  <div class="ctabox reveal">
+    <div><h2>Ingin memakai karya ini di kelas, atau punya naskah?</h2>
+      <p>Ajukan akses lengkap untuk keperluan pembelajaran, kirim naskah, atau tawarkan kolaborasi.</p></div>
+    <div class="btns" id="kontakBtns"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#"><b data-situs="inisial">BS</b><span data-situs="nama">Baharuddin Science Hub</span></a>
+        <p>Rumah terbitan digital: buku, komik, dan video pembelajaran statistik & biokimia.</p></div>
+      <div><h5>Terbitan</h5><a href="#katalog" data-go="buku">Buku</a><br><a href="#katalog" data-go="komik">Komik</a><br><a href="#katalog" data-go="video">Video</a></div>
+      <div><h5>Penulis</h5><a href="#kontak">Kirim Naskah</a><br><a href="#kontak">Minta Akses</a><br><a href="#penulis">Tentang</a></div>
+      <div><h5>Ikuti</h5><span id="sosial">—</span></div>
+    </div>
+    <div class="copy"><span>© <span id="thn"></span> Baharuddin Science Hub. Hak cipta dilindungi.</span><span>Isi pratinjau hanya untuk dilihat; dilarang menyalin atau menyebarkan ulang.</span></div>
+  </div>
+</footer>
+
+<!-- detail produk -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" data-close aria-label="Tutup">✕</button>
+    <div class="left"><div class="blur" id="mBlur"></div><div class="im fit" id="mCover"></div></div>
+    <div class="right">
+      <div class="kicker" id="mKicker"></div>
+      <h2 id="mTitle"></h2>
+      <div class="sub" id="mSub"></div>
+      <p class="desc" id="mDesc"></p>
+      <div class="facts" id="mFacts"></div>
+      <div class="pv" id="mPv"></div>
+      <div class="lock-note">🔒 <span>Yang tampil di sini hanya pratinjau bertanda air. Versi lengkap diberikan melalui permintaan akses.</span></div>
+      <div class="acts" id="mActs"></div>
+    </div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer">
+  <button class="vx" data-vclose aria-label="Tutup">✕</button>
+  <button class="nv l" id="vPrev" aria-label="Sebelumnya">←</button>
+  <div class="im fit" id="vImg"></div>
+  <button class="nv r" id="vNext" aria-label="Berikutnya">→</button>
+  <div class="cap" id="vCap"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/katalog.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

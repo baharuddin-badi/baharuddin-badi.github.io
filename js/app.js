@@ -1,0 +1,241 @@
+/* Baharuddin Science Hub — interaksi halaman */
+(function () {
+  const S = window.SITUS, K = window.KATALOG;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const lacak = (nama, data) => { try { window.gtag && gtag("event", nama, data || {}); } catch (e) {} };
+
+  const JENIS = {
+    buku:  { label: "Buku",  jamak: "Buku & Monograf", ket: "Buku ajar dan monograf dalam format PDF.", ar: "2/3",  kelas: "",
+             ikon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>' },
+    komik: { label: "Komik", jamak: "Komik Edukasi", ket: "Konsep ilmiah lewat cerita bergambar berseri.", ar: "16/9", kelas: "wide",
+             ikon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>' },
+    video: { label: "Video", jamak: "Video Pembelajaran", ket: "Video singkat: satu konsep dalam satu menit.", ar: "9/16", kelas: "tall",
+             ikon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' },
+    kursus:{ label: "Kursus", jamak: "Kursus & Modul", ket: "Seri kursus terstruktur. Segera hadir.", ar: "4/5", kelas: "",
+             ikon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' }
+  };
+  const label = p => p.seri || JENIS[p.jenis].label;
+
+  /* ---------- identitas & kontak ---------- */
+  $$('[data-situs="nama"]').forEach(e => e.textContent = S.nama);
+  $$('[data-situs="inisial"]').forEach(e => e.textContent = S.inisial);
+  $("#thn").textContent = new Date().getFullYear();
+  if (S.profil) $("#profilBtn").href = S.profil; else $("#profilBtn").remove();
+
+  const linkAkses = (judul) => {
+    const pesan = `Halo, saya ingin meminta akses "${judul}" dari ${S.nama}.`;
+    if (S.whatsapp) return { href: `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(pesan)}`, via: "whatsapp" };
+    if (S.email) return { href: `mailto:${S.email}?subject=${encodeURIComponent("Permintaan akses: " + judul)}&body=${encodeURIComponent(pesan)}`, via: "email" };
+    return null;
+  };
+  const kb = $("#kontakBtns");
+  const a1 = linkAkses("karya di " + S.nama);
+  kb.innerHTML = a1
+    ? `<a class="btn" data-ev="kontak" href="${esc(a1.href)}" target="_blank" rel="noopener">Hubungi Kami →</a>`
+    : `<span class="btn" style="opacity:.7;cursor:default">Kontak segera tersedia</span>`;
+  const sos = [["Instagram", S.instagram], ["YouTube", S.youtube], ["LinkedIn", S.linkedin]].filter(x => x[1]);
+  $("#sosial").innerHTML = sos.length ? sos.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" data-ev="sosial">${n}</a>`).join("<br>") : "Segera hadir";
+
+  /* ---------- header, menu, progres ---------- */
+  const hdr = $("#hdr"), prog = $("#progress");
+  const onScroll = () => {
+    hdr.classList.toggle("solid", scrollY > 60);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  $("#burger").onclick = () => $("#menu").classList.toggle("open");
+  $$("#menu a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("open")));
+
+  /* ---------- slideshow ---------- */
+  const ung = K.filter(p => p.unggulan);
+  $("#slides").innerHTML = ung.map(p => {
+    const j = JENIS[p.jenis], s = p.slide || {};
+    return `<div class="slide">
+      <div class="bg im" style="background-image:url(${p.latar || p.sampul})"></div>
+      <div class="inner">
+        <div class="anim">
+          <div class="tag">${esc(s.tag || label(p))}</div>
+          <h1>${s.judul || esc(p.judul)}</h1>
+          <p>${esc(s.teks || p.ringkas)}</p>
+          <div class="cta"><button class="btn btn-acc" data-buka="${p.id}">Lihat Detail →</button>
+          <a class="btn btn-ghost" href="#katalog" data-go="${p.jenis}">Semua ${j.label}</a></div>
+        </div>
+        <div class="cover3d"><div class="book ${p.rasio ? "" : j.kelas}" style="--ar:${p.rasio || j.ar}"><div class="im" style="background-image:url(${p.sampul})"></div></div></div>
+      </div></div>`;
+  }).join("");
+  const slides = $$(".slide"), dots = $("#dots"), hero = $("#hero");
+  let cur = 0, timer, sisa = 6000, mulai;
+  slides.forEach((_, i) => { const d = document.createElement("button"); d.setAttribute("aria-label", "Slide " + (i + 1)); d.innerHTML = "<span></span>"; d.onclick = () => go(i); dots.appendChild(d); });
+  function jadwal(ms) { clearTimeout(timer); mulai = Date.now(); sisa = ms; timer = setTimeout(() => go(cur + 1), ms); }
+  function go(i) {
+    if (!slides.length) return;
+    slides[cur].classList.remove("on"); dots.children[cur].classList.remove("on");
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add("on");
+    const d = dots.children[cur]; void d.offsetWidth; d.classList.add("on");
+    jadwal(6000);
+  }
+  $("#next").onclick = () => go(cur + 1); $("#prev").onclick = () => go(cur - 1);
+  hero.addEventListener("mouseenter", () => { clearTimeout(timer); sisa -= Date.now() - mulai; hero.classList.add("paused"); });
+  hero.addEventListener("mouseleave", () => { hero.classList.remove("paused"); jadwal(Math.max(sisa, 400)); });
+  let sx = 0;
+  hero.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+  hero.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); });
+  go(0);
+
+  /* ---------- marquee ---------- */
+  const kata = ["Buku Ajar", "Komik Edukasi", "Video Pembelajaran", "Statistik", "Biokimia", "Kedokteran", "Sains Populer"];
+  $("#marquee").innerHTML = [...kata, ...kata].map(k => `<span>${k}</span>`).join("");
+
+  /* ---------- kartu ---------- */
+  const thumb = (p, besar) => `<div class="thumb"><div class="blur" style="background-image:url(${p.sampul})"></div>
+      ${besar ? `<span class="badge">${JENIS[p.jenis].label}</span>` : ""}
+      <div class="im fit" style="background-image:url(${p.sampul})"></div>
+      ${p.jenis === "video" ? '<span class="play">▶</span>' : ""}</div>`;
+
+  const terbaru = [K.find(p => p.jenis === "buku"), K.find(p => p.jenis === "komik"), K.find(p => p.jenis === "video")].filter(Boolean);
+  $("#terbaruGrid").innerHTML = terbaru.map((p, i) => `
+    <article class="card reveal tilt" style="transition-delay:${i * .1}s" data-buka="${p.id}" tabindex="0">
+      ${thumb(p, true)}
+      <h3>${esc(p.jenis === "komik" ? p.seri + ": " + p.judul : p.judul)}</h3>
+      <div class="meta">${esc(p.penulis)} · ${esc(p.tahun)}</div>
+      <div class="row"><span class="chip">${esc(p.format)}</span><span class="more">${p.jenis === "video" ? "Tonton" : "Detail"} →</span></div>
+    </article>`).join("");
+
+  /* kategori */
+  const hit = j => K.filter(p => p.jenis === j).length;
+  $("#catGrid").innerHTML = Object.entries(JENIS).map(([k, j], i) => `
+    <button class="cat reveal" style="transition-delay:${i * .08}s" data-go="${k}">
+      <div class="ic">${j.ikon}</div><h3>${j.jamak}</h3><p>${j.ket}</p>
+      <div class="n">${hit(k) ? hit(k) + " judul →" : "Segera hadir"}</div></button>`).join("");
+
+  /* ---------- katalog + filter ---------- */
+  const ada = Object.keys(JENIS).filter(hit);
+  let filter = "all";
+  $("#tabs").innerHTML = `<button class="on" data-f="all">Semua</button>` + ada.map(k => `<button data-f="${k}">${JENIS[k].label}</button>`).join("");
+  const q = $("#q");
+  function render() {
+    const s = q.value.trim().toLowerCase();
+    const hasil = K.filter(p => (filter === "all" || p.jenis === filter) &&
+      [p.judul, p.seri, p.ringkas, p.sub].join(" ").toLowerCase().includes(s));
+    $("#grid").innerHTML = hasil.length ? hasil.map((p, i) => `
+      <div class="item" style="animation-delay:${i * 45}ms" data-buka="${p.id}" tabindex="0">
+        ${thumb(p, filter === "all")}
+        <h4>${esc(p.jenis === "komik" ? p.judul + " — " + p.seri.replace("Seri Komik ", "") : p.judul)}</h4>
+        <small>${esc(p.format)}</small></div>`).join("")
+      : `<div class="empty">Tidak ada judul yang cocok dengan “${esc(q.value)}”.</div>`;
+  }
+  function setFilter(f) {
+    filter = f; $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.f === f)); render();
+  }
+  $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setFilter(b.dataset.f); lacak("filter_katalog", { jenis: b.dataset.f }); } });
+  let tq; q.addEventListener("input", () => { render(); clearTimeout(tq); tq = setTimeout(() => q.value && lacak("search", { search_term: q.value }), 900); });
+  render();
+
+  /* ---------- angka ---------- */
+  const halKomik = hit("komik") * 30;
+  $("#stats").innerHTML = [
+    [hit("buku"), "Buku ajar"], [hit("komik"), "Seri komik"], [halKomik, "Halaman komik"], [hit("video"), "Video pembelajaran"]
+  ].map(([n, t]) => `<div class="st reveal"><b data-n="${n}">0</b><span>${t}</span></div>`).join("");
+
+  /* ---------- muncul saat digulir + hitung naik ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-n]").forEach(n => {
+      const t = +n.dataset.n, s0 = performance.now();
+      (function f(now) { const p = Math.min((now - s0) / 1600, 1); n.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))).toLocaleString("id"); if (p < 1) requestAnimationFrame(f); })(s0);
+    });
+    io.unobserve(e.target);
+  }), { threshold: .15 });
+  $$(".reveal").forEach(el => io.observe(el));
+
+  /* kartu miring 3D */
+  $$(".tilt").forEach(c => {
+    c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`; });
+    c.addEventListener("mouseleave", () => c.style.transform = "");
+  });
+
+  /* ---------- modal detail ---------- */
+  const modal = $("#modal");
+  let aktif = null;
+  function buka(id) {
+    const p = K.find(x => x.id === id); if (!p) return;
+    aktif = p;
+    $("#mBlur").style.backgroundImage = $("#mCover").style.backgroundImage = `url(${p.sampul})`;
+    $("#mKicker").textContent = label(p);
+    $("#mTitle").textContent = p.judul;
+    $("#mSub").textContent = p.sub || (p.penulis + " · " + p.tahun);
+    $("#mDesc").textContent = p.ringkas;
+    $("#mFacts").innerHTML = [["Jenis", JENIS[p.jenis].label], ["Format", p.format], ["Penulis", p.penulis], ["Tahun", p.tahun]]
+      .map(([a, b]) => `<div><small>${a}</small>${esc(b)}</div>`).join("");
+    $("#mPv").innerHTML = (p.pratinjau || []).length ? `<h5>Pratinjau halaman</h5><div class="pvrow">${p.pratinjau.map((u, i) =>
+      `<button data-pv="${i}" aria-label="Pratinjau ${i + 1}"><div class="im" style="background-image:url(${u})"></div></button>`).join("")}</div>` : "";
+    const akses = linkAkses(p.judul);
+    $("#mActs").innerHTML =
+      (p.tautan ? `<a class="btn btn-acc" data-ev="tonton" href="${esc(p.tautan)}" target="_blank" rel="noopener">▶ Tonton</a>` : "") +
+      (akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">Minta Akses Lengkap</a>`
+             : `<button class="btn btn-dark" data-ev="minta_akses" data-toast="Kontak permintaan akses segera tersedia.">Minta Akses Lengkap</button>`) +
+      `<button class="btn" style="background:var(--bg2)" data-ev="bagikan" data-share>Bagikan</button>`;
+    modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    history.replaceState(null, "", "#" + p.id);
+    lacak("view_item", { item_id: p.id, item_name: p.judul, item_category: p.jenis });
+  }
+  function tutup() {
+    modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = ""; aktif = null;
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  /* ---------- penampil pratinjau ---------- */
+  const viewer = $("#viewer"); let vi = 0;
+  function tampil(i) {
+    const arr = aktif.pratinjau; vi = (i + arr.length) % arr.length;
+    $("#vImg").style.backgroundImage = `url(${arr[vi]})`;
+    $("#vCap").textContent = `Pratinjau ${vi + 1} / ${arr.length} · versi lengkap melalui permintaan akses`;
+    viewer.classList.add("open");
+    lacak("lihat_pratinjau", { item_id: aktif.id, halaman: vi + 1 });
+  }
+  $("#vPrev").onclick = () => tampil(vi - 1); $("#vNext").onclick = () => tampil(vi + 1);
+
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
+
+  /* ---------- klik global ---------- */
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const b = t.closest("[data-buka]"); if (b) { e.preventDefault(); return buka(b.dataset.buka); }
+    if (t.closest("[data-close]")) return tutup();
+    if (t.closest("[data-vclose]") || t === viewer) return viewer.classList.remove("open");
+    const pv = t.closest("[data-pv]"); if (pv) return tampil(+pv.dataset.pv);
+    const go = t.closest("[data-go]");
+    if (go) { setFilter(go.dataset.go); if (go.tagName !== "A") $("#katalog").scrollIntoView(); lacak("pilih_kategori", { jenis: go.dataset.go }); }
+    const ev = t.closest("[data-ev]");
+    if (ev) lacak(ev.dataset.ev, { item_id: aktif ? aktif.id : "umum" });
+    if (t.closest("[data-toast]")) toast(t.closest("[data-toast]").dataset.toast);
+    if (t.closest("[data-share]") && aktif) {
+      const url = location.origin + location.pathname + "#" + aktif.id;
+      if (navigator.share) navigator.share({ title: aktif.judul, url }).catch(() => {});
+      else navigator.clipboard.writeText(url).then(() => toast("Tautan disalin"));
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches("[data-buka]")) buka(e.target.dataset.buka);
+    if (e.key === "Escape") { if (viewer.classList.contains("open")) viewer.classList.remove("open"); else if (aktif) tutup(); }
+    if (viewer.classList.contains("open")) { if (e.key === "ArrowRight") tampil(vi + 1); if (e.key === "ArrowLeft") tampil(vi - 1); }
+  });
+  // buka langsung dari tautan bagikan (…/#komik-2)
+  const h = location.hash.slice(1); if (h && K.some(p => p.id === h)) setTimeout(() => buka(h), 400);
+
+  /* ---------- perlindungan aset (penghalang dasar) ---------- */
+  document.addEventListener("contextmenu", e => { if (e.target.closest(".im,.thumb,.viewer,.sheet .left,.pvrow")) { e.preventDefault(); toast("Konten dilindungi hak cipta"); } });
+  document.addEventListener("dragstart", e => e.preventDefault());
+  document.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (mod && (k === "s" || k === "p" || k === "u")) { e.preventDefault(); toast("Konten dilindungi hak cipta"); }
+  });
+})();
