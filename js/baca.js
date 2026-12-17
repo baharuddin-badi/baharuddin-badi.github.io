@@ -30,7 +30,8 @@ window.Pembaca = (function () {
 
   const bebas = i => i < B.bebas;
   async function url(i) {
-    if (cache.has(i)) return cache.get(i);
+    const kk = karya.id + ":" + i;                       // kunci cache: karya + halaman (bukan nomor halaman saja)
+    if (cache.has(kk)) return cache.get(kk);
     const nama = `assets/baca/${karya.id}/p${String(i + 1).padStart(2, "0")}`;
     let u;
     const ext = B.ext || "jpg";
@@ -41,7 +42,7 @@ window.Pembaca = (function () {
       const jelas = await buka(kunci, new Uint8Array(await r.arrayBuffer()));
       u = URL.createObjectURL(new Blob([jelas], { type: "image/" + (ext === "jpg" ? "jpeg" : ext) }));
     }
-    cache.set(i, u); return u;
+    cache.set(kk, u); return u;
   }
 
   /* ---------- tampilan ---------- */
@@ -121,13 +122,13 @@ window.Pembaca = (function () {
     $("#rLock").hidden = true; $("#rPage").classList.remove("dim");
     $("#rLoad").classList.add("on");
     try {
-      const u = await url(i);
-      if (cur !== i) return;
+      const id = karya.id, u = await url(i);
+      if (cur !== i || karya.id !== id) return;
       const img = $("#rImg");
       img.classList.remove("in-l", "in-r"); void img.offsetWidth;
       img.style.backgroundImage = `url(${u})`;
       img.classList.add(arah > 0 ? "in-r" : "in-l");
-      if (!seen.has(i)) { seen.add(i); lacak("baca_halaman", { item_id: karya.id, halaman: i + 1 }); }
+      if (!seen.has(karya.id + ":" + i)) { seen.add(karya.id + ":" + i); lacak("baca_halaman", { item_id: karya.id, halaman: i + 1 }); }
       [i + 1, i + 2].forEach(j => j < info.n && (bebas(j) || kunci) && url(j).then(v => { if (v) new Image().src = v; }).catch(() => {}));
     } catch (e) { $("#rImg").style.backgroundImage = ""; }
     $("#rLoad").classList.remove("on");
@@ -146,7 +147,8 @@ window.Pembaca = (function () {
     await pulih;
     $("#rSeri").textContent = p.seri || ""; $("#rJudul").textContent = p.judul;
     el.classList.add("open"); document.body.style.overflow = "hidden";
-    cur = 0; ukur(); ke(hal || 0);
+    $("#rImg").style.backgroundImage = "";               // jangan tampilkan sisa halaman karya sebelumnya
+    cur = -1; ukur(); ke(hal || 0);
     setTimeout(() => petunjuk((sentuh ? "Ketuk" : "Klik") + " dua kali halaman, atau tombol ＋, untuk memperbesar", 3200), 900);
     lacak("baca_buka", { item_id: p.id, item_name: p.judul });
     return true;

@@ -102,8 +102,8 @@
   $("#terbaruGrid").innerHTML = terbaru.map((p, i) => `
     <article class="card reveal tilt" style="transition-delay:${i * .1}s" data-buka="${p.id}" tabindex="0">
       ${thumb(p, true)}
-      <h3>${esc(p.jenis === "komik" ? p.seri + ": " + p.judul : p.judul)}</h3>
-      <div class="meta">${esc(p.penulis)} · ${esc(p.tahun)}</div>
+      <h3>${esc(p.judul)}</h3>
+      <div class="meta">${esc(p.jenis === "komik" ? p.seri : p.penulis + " · " + p.tahun)}</div>
       <div class="row"><span class="chip">${esc(p.format)}</span><span class="more">${tonton(p) ? "Tonton" : "Detail"} →</span></div>
     </article>`).join("");
 
@@ -126,8 +126,8 @@
     $("#grid").innerHTML = hasil.length ? hasil.map((p, i) => `
       <div class="item" style="animation-delay:${i * 45}ms" data-buka="${p.id}" tabindex="0">
         ${thumb(p, filter === "all", filter === "video" || filter === "kursus")}
-        <h4>${esc(p.jenis === "komik" ? p.judul + " — " + p.seri.replace("Seri Komik ", "") : p.judul)}</h4>
-        <small>${esc(p.jenis === "video" ? p.seri.split(" · ").pop() + " · " + p.durasi : p.format)}</small></div>`).join("")
+        <h4>${esc(p.judul)}</h4>
+        <small>${esc(p.jenis === "video" ? p.seri.split(" · ").pop() + " · " + p.durasi : p.jenis === "komik" ? "Komik Ramadan · Edisi " + p.edisi + " · 30 hlm" : p.format)}</small></div>`).join("")
       : `<div class="empty">Tidak ada judul yang cocok dengan “${esc(q.value)}”.</div>`;
   }
   function setFilter(f) {
