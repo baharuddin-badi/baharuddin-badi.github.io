@@ -141,6 +141,37 @@
     [hit("buku"), "Buku ajar"], [hit("komik"), "Seri komik"], [halKomik, "Halaman komik"], [hit("video"), "Video pembelajaran"]
   ].map(([n, t]) => `<div class="st reveal"><b data-n="${n}">0</b><span>${t}</span></div>`).join("");
 
+  /* ---------- penghitung pengunjung (layanan abacus, tanpa data pribadi) ---------- */
+  (function () {
+    const API = "https://abacus.jasoncameron.dev", NS = "baharuddin-science-hub";
+    const tgl = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+    const kunci = { hari: "h-" + tgl, total: "total" };
+    const sudah = (() => { try { return localStorage.getItem("bsh-hit") === tgl; } catch (e) { return false; } })();
+    const el = k => $(`[data-live="${k}"]`);
+    function animasi(node, ke) {
+      const dari = +(node.dataset.v || 0); if (dari === ke) return;
+      node.dataset.v = ke; node.classList.remove("bump"); void node.offsetWidth; node.classList.add("bump");
+      const t0 = performance.now();
+      (function f(now) { const p = Math.min((now - t0) / 1400, 1);
+        node.textContent = Math.round(dari + (ke - dari) * (1 - Math.pow(1 - p, 3))).toLocaleString("id");
+        if (p < 1) requestAnimationFrame(f); })(t0);
+    }
+    const ambil = (aksi, k) => fetch(`${API}/${aksi}/${NS}/${kunci[k]}`).then(r => r.ok ? r.json() : { value: 0 }).then(j => Math.max(0, +j.value || 0));
+    function muat(pertama) {
+      const lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // uji lokal tidak ikut dihitung
+      const aksi = pertama && !sudah && !lokal ? "hit" : "get";
+      Promise.all([ambil(aksi, "hari"), ambil(aksi, "total")]).then(([h, t]) => {
+        if (pertama && !sudah) try { localStorage.setItem("bsh-hit", tgl); } catch (e) {}
+        $("#live").hidden = false;
+        const tampil = () => { animasi(el("hari"), h); animasi(el("total"), t); };
+        if (pertama) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { tampil(); o.disconnect(); } }, { threshold: .3 }).observe($("#live"));
+        else tampil();
+      }).catch(() => {});
+    }
+    muat(true);
+    setInterval(() => document.visibilityState === "visible" && muat(false), 45000);
+  })();
+
   /* ---------- muncul saat digulir + hitung naik ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -171,15 +202,21 @@
     $("#mTitle").textContent = p.judul;
     $("#mSub").textContent = p.sub || (p.penulis + " · " + p.tahun);
     $("#mDesc").textContent = p.ringkas;
-    $("#mFacts").innerHTML = [["Jenis", JENIS[p.jenis].label], ["Format", p.format], ["Penulis", p.penulis], ["Tahun", p.tahun]]
+    const nh = window.BACA && BACA.karya[p.id];
+    $("#mFacts").innerHTML = [["Jenis", JENIS[p.jenis].label], ["Format", p.format], ["Penulis", p.penulis], nh ? ["Akses", `${BACA.bebas} hlm gratis · ${nh.n} hlm dengan kode`] : ["Tahun", p.tahun]]
       .map(([a, b]) => `<div><small>${a}</small>${esc(b)}</div>`).join("");
-    $("#mPv").innerHTML = (p.pratinjau || []).length ? `<h5>Pratinjau halaman</h5><div class="pvrow">${p.pratinjau.map((u, i) =>
-      `<button data-pv="${i}" aria-label="Pratinjau ${i + 1}"><div class="im" style="background-image:url(${u})"></div></button>`).join("")}</div>` : "";
+    const bi = window.Pembaca && Pembaca.info(p.id);
+    $("#mPv").innerHTML = bi ? `<h5>Baca ${BACA.bebas} halaman pertama gratis</h5><div class="pvrow">${[0, 1, 2].map(i =>
+      `<button data-baca="${i}" aria-label="Baca halaman ${i + 1}"><div class="im" style="background-image:url(assets/baca/${p.id}/p0${i + 1}.jpg)"></div></button>`).join("")}</div>` : "";
+    $("#mLock").innerHTML = bi
+      ? `🔓 <span>Halaman 1–${BACA.bebas} terbuka untuk semua. Halaman ${BACA.bebas + 1}–${bi.n} memerlukan <b>kode akses</b>.</span>`
+      : `🔒 <span>Yang tampil di sini hanya pratinjau. Versi lengkap diberikan melalui permintaan akses.</span>`;
     const akses = linkAkses(p.judul);
     $("#mActs").innerHTML =
+      (bi ? `<button class="btn btn-acc" data-baca="0">📖 Mulai Membaca</button>` : "") +
       (p.tautan ? `<a class="btn btn-acc" data-ev="tonton" href="${esc(p.tautan)}" target="_blank" rel="noopener">▶ Tonton</a>` : "") +
-      (akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">Minta Akses Lengkap</a>`
-             : `<button class="btn btn-dark" data-ev="minta_akses" data-toast="Kontak permintaan akses segera tersedia.">Minta Akses Lengkap</button>`) +
+      (akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</a>`
+             : `<button class="btn btn-dark" data-ev="minta_akses" data-toast="Kontak permintaan akses segera tersedia.">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</button>`) +
       `<button class="btn" style="background:var(--bg2)" data-ev="bagikan" data-share>Bagikan</button>`;
     modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -192,16 +229,13 @@
     history.replaceState(null, "", location.pathname + location.search);
   }
 
-  /* ---------- penampil pratinjau ---------- */
-  const viewer = $("#viewer"); let vi = 0;
-  function tampil(i) {
-    const arr = aktif.pratinjau; vi = (i + arr.length) % arr.length;
-    $("#vImg").style.backgroundImage = `url(${arr[vi]})`;
-    $("#vCap").textContent = `Pratinjau ${vi + 1} / ${arr.length} · versi lengkap melalui permintaan akses`;
-    viewer.classList.add("open");
-    lacak("lihat_pratinjau", { item_id: aktif.id, halaman: vi + 1 });
+  /* ---------- pembaca ---------- */
+  function mintaAkses(p) {
+    const a = linkAkses(p.judul);
+    lacak("minta_akses", { item_id: p.id, dari: "pembaca" });
+    if (a) window.open(a.href, "_blank", "noopener"); else toast("Kontak permintaan kode segera tersedia.");
   }
-  $("#vPrev").onclick = () => tampil(vi - 1); $("#vNext").onclick = () => tampil(vi + 1);
+  function baca(p, hal) { if (window.Pembaca) Pembaca.mulai(p, hal, mintaAkses); }
 
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
 
@@ -210,8 +244,7 @@
     const t = e.target;
     const b = t.closest("[data-buka]"); if (b) { e.preventDefault(); return buka(b.dataset.buka); }
     if (t.closest("[data-close]")) return tutup();
-    if (t.closest("[data-vclose]") || t === viewer) return viewer.classList.remove("open");
-    const pv = t.closest("[data-pv]"); if (pv) return tampil(+pv.dataset.pv);
+    const bc = t.closest("[data-baca]"); if (bc && aktif) return baca(aktif, +bc.dataset.baca);
     const go = t.closest("[data-go]");
     if (go) { setFilter(go.dataset.go); if (go.tagName !== "A") $("#katalog").scrollIntoView(); lacak("pilih_kategori", { jenis: go.dataset.go }); }
     const ev = t.closest("[data-ev]");
@@ -225,14 +258,13 @@
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Enter" && e.target.matches("[data-buka]")) buka(e.target.dataset.buka);
-    if (e.key === "Escape") { if (viewer.classList.contains("open")) viewer.classList.remove("open"); else if (aktif) tutup(); }
-    if (viewer.classList.contains("open")) { if (e.key === "ArrowRight") tampil(vi + 1); if (e.key === "ArrowLeft") tampil(vi - 1); }
+    if (e.key === "Escape" && aktif) tutup();
   });
   // buka langsung dari tautan bagikan (…/#komik-2)
   const h = location.hash.slice(1); if (h && K.some(p => p.id === h)) setTimeout(() => buka(h), 400);
 
   /* ---------- perlindungan aset (penghalang dasar) ---------- */
-  document.addEventListener("contextmenu", e => { if (e.target.closest(".im,.thumb,.viewer,.sheet .left,.pvrow")) { e.preventDefault(); toast("Konten dilindungi hak cipta"); } });
+  document.addEventListener("contextmenu", e => { if (e.target.closest(".im,.thumb,.reader,.sheet .left,.pvrow")) { e.preventDefault(); toast("Konten dilindungi hak cipta"); } });
   document.addEventListener("dragstart", e => e.preventDefault());
   document.addEventListener("keydown", e => {
     const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;

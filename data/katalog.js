@@ -31,7 +31,6 @@ window.KATALOG = [
     ringkas: "Buku ajar statistik untuk mahasiswa tahun pertama: populasi dan sampel, jenis data, distribusi frekuensi, histogram, sampai ukuran pemusatan — semuanya lewat kisah keluarga di bulan Ramadan.",
     sampul: "assets/sampul/buku-statistik.jpg",
     latar: "assets/latar/buku-statistik.jpg",
-    pratinjau: ["assets/pratinjau/buku-statistik-1.jpg", "assets/pratinjau/buku-statistik-2.jpg", "assets/pratinjau/buku-statistik-3.jpg"],
     unggulan: true,
     slide: { tag: "Buku Baru · 2026", judul: "Statistik Dasar, <em>dijelaskan</em> dengan jernih.", teks: "Buku ajar untuk mahasiswa kesehatan — dari data dan sampel sampai ukuran pemusatan, lengkap dengan latihan." }
   },
@@ -41,7 +40,6 @@ window.KATALOG = [
     penulis: "Baharuddin", tahun: "2026", format: "Flipbook · 30 hlm + kuis 12 soal",
     ringkas: "Belajar statistik dasar bersama Ais, Raka, Bu Salma, dan Kakek Yusuf — dari lapak takjil sampai toples kue Lebaran: populasi & sampel, jenis data, rerata, median, penyebaran, boxplot, skor z, peluang, dan korelasi.",
     sampul: "assets/sampul/komik-1.jpg", latar: "assets/latar/komik.jpg",
-    pratinjau: ["assets/pratinjau/komik-1-1.jpg", "assets/pratinjau/komik-1-2.jpg", "assets/pratinjau/komik-1-3.jpg"],
     unggulan: true,
     slide: { tag: "Komik Edukasi · 4 Seri", judul: "Belajar statistik lewat <em>komik</em> Ramadan.", teks: "Cerita bergambar yang membuat sampel, rerata, dan uji hipotesis terasa dekat dengan keseharian." }
   },
@@ -51,7 +49,6 @@ window.KATALOG = [
     penulis: "Baharuddin", tahun: "2026", format: "Flipbook · 30 hlm + kuis 12 soal",
     ringkas: "Distribusi sampling, galat baku, selang kepercayaan, nilai p, galat tipe I & II, uji t, uji khi-kuadrat, dan regresi — dari dapur takjil.",
     sampul: "assets/sampul/komik-2.jpg",
-    pratinjau: ["assets/pratinjau/komik-2-1.jpg", "assets/pratinjau/komik-2-2.jpg", "assets/pratinjau/komik-2-3.jpg"]
   },
   {
     id: "komik-3", jenis: "komik",
@@ -59,7 +56,6 @@ window.KATALOG = [
     penulis: "Baharuddin", tahun: "2026", format: "Flipbook · 30 hlm + kuis 12 soal",
     ringkas: "Data ordinal & peringkat, uji tanda, Wilcoxon, Mann–Whitney, Kruskal–Wallis, Friedman, Fisher, McNemar, Spearman, uji runs, dan cara memilih uji.",
     sampul: "assets/sampul/komik-3.jpg",
-    pratinjau: ["assets/pratinjau/komik-3-1.jpg", "assets/pratinjau/komik-3-2.jpg", "assets/pratinjau/komik-3-3.jpg"]
   },
   {
     id: "komik-4", jenis: "komik",
@@ -67,7 +63,6 @@ window.KATALOG = [
     penulis: "Baharuddin", tahun: "2026", format: "Flipbook · 30 hlm + kuis 12 soal",
     ringkas: "Diagram pencar & korelasi, garis kuadrat terkecil, R², sisaan, uji kemiringan, regresi berganda, ANOVA, uji Tukey, dan interaksi — dari lapak takjil dan TPA.",
     sampul: "assets/sampul/komik-4.jpg",
-    pratinjau: ["assets/pratinjau/komik-4-1.jpg", "assets/pratinjau/komik-4-2.jpg", "assets/pratinjau/komik-4-3.jpg"]
   },
   {
     id: "video-nilai-p", jenis: "video",

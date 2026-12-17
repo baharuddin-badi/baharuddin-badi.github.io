@@ -98,7 +98,16 @@
 </section>
 
 <div class="stats">
-  <div class="wrap stgrid" id="stats"></div>
+  <div class="wrap">
+    <div class="live reveal" id="live" hidden>
+      <div class="live-head"><span class="pulse"></span>Akses global · langsung</div>
+      <div class="live-grid">
+        <div><b data-live="hari">0</b><span>Kunjungan hari ini</span></div>
+        <div><b data-live="total">0</b><span>Total kunjungan</span></div>
+      </div>
+    </div>
+    <div class="stgrid" id="stats"></div>
+  </div>
 </div>
 
 <section id="penulis">
@@ -131,7 +140,7 @@
       <div><h5>Penulis</h5><a href="#kontak">Kirim Naskah</a><br><a href="#kontak">Minta Akses</a><br><a href="#penulis">Tentang</a></div>
       <div><h5>Ikuti</h5><span id="sosial">—</span></div>
     </div>
-    <div class="copy"><span>© <span id="thn"></span> Baharuddin Science Hub. Hak cipta dilindungi.</span><span>Isi pratinjau hanya untuk dilihat; dilarang menyalin atau menyebarkan ulang.</span></div>
+    <div class="copy"><span>© <span id="thn"></span> Baharuddin Science Hub. Hak cipta dilindungi.</span><span>Dilarang menyalin, mengunduh, atau menyebarkan ulang isi karya.</span></div>
   </div>
 </footer>
 
@@ -148,23 +157,17 @@
       <p class="desc" id="mDesc"></p>
       <div class="facts" id="mFacts"></div>
       <div class="pv" id="mPv"></div>
-      <div class="lock-note">🔒 <span>Yang tampil di sini hanya pratinjau bertanda air. Versi lengkap diberikan melalui permintaan akses.</span></div>
+      <div class="lock-note" id="mLock"></div>
       <div class="acts" id="mActs"></div>
     </div>
   </div>
 </div>
 
-<div class="viewer" id="viewer">
-  <button class="vx" data-vclose aria-label="Tutup">✕</button>
-  <button class="nv l" id="vPrev" aria-label="Sebelumnya">←</button>
-  <div class="im fit" id="vImg"></div>
-  <button class="nv r" id="vNext" aria-label="Berikutnya">→</button>
-  <div class="cap" id="vCap"></div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script src="data/katalog.js"></script>
+<script src="data/baca.js"></script>
+<script src="js/baca.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
