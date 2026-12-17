@@ -3,6 +3,8 @@
    Tambah produk baru: salin satu blok { ... }, ubah isinya,
    lalu taruh gambarnya lewat siapkan_aset.py (jangan unggah file asli).
    jenis: "buku" | "komik" | "video" | "kursus"
+   video: isi yt (ID YouTube), durasi, bab [[waktu, judul]], kursus (id kursusnya)
+   kursus: isi playlist (ID playlist YouTube) dan episode [id video berurutan]
    unggulan: true  -> ikut tampil di slideshow atas
    ========================================================= */
 window.SITUS = {
@@ -13,7 +15,7 @@ window.SITUS = {
   email: "",          // contoh: "nama@domain.ac.id"
   whatsapp: "",       // contoh: "6281234567890" (tanpa + dan spasi)
   instagram: "",      // contoh: "https://instagram.com/akun"
-  youtube: "",
+  youtube: "https://www.youtube.com/@baharuddinbadi",
   linkedin: "",
   profil: "https://baharuddin-badi.github.io/profil/"
 };
@@ -26,13 +28,13 @@ window.KATALOG = [
     sub: "Dengan Studi Kasus dari Bulan Ramadan",
     penulis: "Baharuddin",
     tahun: "2026",
-    format: "PDF · 36 hlm",
+    format: "PDF · 37 hlm",
     seri: "Seri Statistika Jilid 1",
-    ringkas: "Buku ajar statistik untuk mahasiswa tahun pertama: populasi dan sampel, jenis data, distribusi frekuensi, histogram, sampai ukuran pemusatan — semuanya lewat kisah keluarga di bulan Ramadan.",
+    ringkas: "Buku ajar statistik untuk mahasiswa tahun pertama dalam 12 bab: populasi dan sampel, jenis data, distribusi frekuensi, histogram, rata-rata, median dan modus, pencilan, ukuran penyebaran, diagram kotak, distribusi normal dan skor z, peluang dasar, hingga korelasi — semuanya lewat kisah keluarga di bulan Ramadan.",
     sampul: "assets/sampul/buku-statistik.jpg",
     latar: "assets/latar/buku-statistik.jpg",
     unggulan: true,
-    slide: { tag: "Buku Baru · 2026", judul: "Statistik Dasar, <em>dijelaskan</em> dengan jernih.", teks: "Buku ajar untuk mahasiswa kesehatan — dari data dan sampel sampai ukuran pemusatan, lengkap dengan latihan." }
+    slide: { tag: "Buku Baru · 2026", judul: "Statistik Dasar, <em>dijelaskan</em> dengan jernih.", teks: "Buku ajar 12 bab untuk mahasiswa kesehatan — dari data dan sampel sampai distribusi normal dan korelasi, lengkap dengan latihan." }
   },
   {
     id: "komik-1", jenis: "komik", rasio: "3/4",
@@ -65,48 +67,62 @@ window.KATALOG = [
     sampul: "assets/sampul/komik-4.jpg",
   },
   {
-    id: "video-nilai-p", jenis: "video",
-    judul: "Nilai p: Kapan H₀ Ditolak?", seri: "Statistik Ringkas · Definisi #20",
-    penulis: "Baharuddin", tahun: "2026", format: "Video · ±1 mnt",
-    ringkas: "Arti nilai p dan cara membacanya dalam satu menit.",
-    sampul: "assets/sampul/video-nilai-p.jpg", latar: "assets/latar/video.jpg",
-    tautan: "",   // isi tautan YouTube (boleh "tidak publik")
+    id: "kursus-biostat-e", jenis: "kursus", rasio: "16/9",
+    judul: "Dasar Uji Hipotesis", seri: "Biostatistik Kesehatan · Bagian E",
+    penulis: "Baharuddin", tahun: "2026", format: "Kursus video · 6 episode · ±7 mnt",
+    ringkas: "Logika di balik nilai p, kesalahan, dan daya uji. Enam video singkat dengan contoh angka klinis sederhana dan banyak ilustrasi, tanpa rumus yang menakutkan — untuk mahasiswa kedokteran, kesehatan, dan peneliti pemula.",
+    sampul: "assets/sampul/kursus-biostat-e.jpg", latar: "assets/latar/video.jpg",
+    playlist: "PLZSn0H2rP5tE",
+    episode: ["video-e01", "video-e02", "video-e03", "video-e04", "video-e05", "video-e06"],
     unggulan: true,
-    slide: { tag: "Video Pembelajaran", judul: "Satu konsep, <em>satu menit</em>.", teks: "Seri video singkat biostatistik dan biokimia — nilai p, interval kepercayaan, simpangan baku, dan lainnya." }
+    slide: { tag: "Kursus Video · 6 Episode", judul: "Uji hipotesis, <em>tanpa takut</em> rumus.", teks: "Nilai p, kesalahan tipe I & II, dan daya uji — dijelaskan dalam video singkat dengan contoh klinis." }
   },
   {
-    id: "video-ik", jenis: "video",
-    judul: "Interval Kepercayaan 95%", seri: "Statistik Ringkas · Definisi #18",
-    penulis: "Baharuddin", tahun: "2026", format: "Video · ±1 mnt",
-    ringkas: "Cara membaca interval kepercayaan dengan benar.",
-    sampul: "assets/sampul/video-ik.jpg", tautan: ""
+    id: "video-e01", jenis: "video", rasio: "16/9", kursus: "kursus-biostat-e",
+    judul: "Logika H₀ dan H₁", seri: "Biostatistik Bagian E · E01",
+    penulis: "Baharuddin", tahun: "2026", format: "Video · 1:14", durasi: "1:14",
+    ringkas: "Hipotesis nol, hipotesis alternatif, dan cara memutuskan — dengan analogi sidang pengadilan.",
+    sampul: "assets/sampul/video-e01.jpg", yt: "ZFnifuTh2XY",
+    bab: [["0:00", "Pembuka: obat baru, 100 pasien"], ["0:11", "Hipotesis nol (H0)"], ["0:23", "Hipotesis alternatif (H1)"], ["0:32", "Analogi sidang pengadilan"], ["0:42", "Data jarang muncul: tolak H0"], ["0:50", "Gagal menolak H0"], ["0:59", "Ringkasan"], ["1:09", "Penutup"]]
   },
   {
-    id: "video-simpangan-baku", jenis: "video",
-    judul: "Simpangan Baku", seri: "Statistik Ringkas · Definisi #10",
-    penulis: "Baharuddin", tahun: "2026", format: "Video · ±1 mnt",
-    ringkas: "Seberapa jauh data menyebar dari reratanya.",
-    sampul: "assets/sampul/video-simpangan-baku.jpg", tautan: ""
+    id: "video-e02", jenis: "video", rasio: "16/9", kursus: "kursus-biostat-e",
+    judul: "Apa Itu Nilai p?", seri: "Biostatistik Bagian E · E02",
+    penulis: "Baharuddin", tahun: "2026", format: "Video · 1:07", durasi: "1:07",
+    ringkas: "Arti sebenarnya nilai p, batas 0,05, dan salah tafsir yang paling sering terjadi.",
+    sampul: "assets/sampul/video-e02.jpg", yt: "hSnUFB7gDfw",
+    bab: [["0:00", "Pembuka: p = 0,03"], ["0:08", "Definisi nilai p"], ["0:16", "3 dari 100 penelitian"], ["0:26", "Batas 0,05"], ["0:36", "p = 0,3: H0 tidak ditolak"], ["0:46", "Salah tafsir nilai p"], ["0:53", "Ringkasan"], ["1:02", "Penutup"]]
   },
   {
-    id: "video-modus", jenis: "video",
-    judul: "Modus", seri: "Statistik Ringkas · Definisi #07",
-    penulis: "Baharuddin", tahun: "2026", format: "Video · ±1 mnt",
-    ringkas: "Nilai yang paling sering muncul, dan kapan ia berguna.",
-    sampul: "assets/sampul/video-modus.jpg", tautan: ""
+    id: "video-e03", jenis: "video", rasio: "16/9", kursus: "kursus-biostat-e",
+    judul: "Kesalahan Tipe I dan Tipe II", seri: "Biostatistik Bagian E · E03",
+    penulis: "Baharuddin", tahun: "2026", format: "Video · 1:11", durasi: "1:11",
+    ringkas: "Alfa dan beta: alarm palsu vs alarm yang tak berbunyi, serta konsekuensi klinisnya.",
+    sampul: "assets/sampul/video-e03.jpg", yt: "i_1yh37dWJU",
+    bab: [["0:00", "Pembuka: dua jenis kesalahan"], ["0:07", "Tipe I (alfa)"], ["0:17", "Contoh tipe I"], ["0:25", "Tipe II (beta)"], ["0:34", "Contoh tipe II"], ["0:43", "Alfa dan beta saling tarik"], ["0:57", "Alarm palsu vs alarm tak berbunyi"], ["1:06", "Penutup"]]
   },
   {
-    id: "video-data", jenis: "video",
-    judul: "Apa Itu Data?", seri: "Statistik Ringkas · Definisi #01",
-    penulis: "Baharuddin", tahun: "2026", format: "Video · ±1 mnt",
-    ringkas: "Titik awal statistik: memahami apa yang disebut data.",
-    sampul: "assets/sampul/video-data.jpg", tautan: ""
+    id: "video-e04", jenis: "video", rasio: "16/9", kursus: "kursus-biostat-e",
+    judul: "Power (Daya Uji)", seri: "Biostatistik Bagian E · E04",
+    penulis: "Baharuddin", tahun: "2026", format: "Video · 1:07", durasi: "1:07",
+    ringkas: "Peluang menemukan efek yang memang ada: power = 1 − β dan empat faktor penentunya.",
+    sampul: "assets/sampul/video-e04.jpg", yt: "ruPACBLf0Wo",
+    bab: [["0:00", "Pembuka: sampel cukup?"], ["0:10", "Definisi power"], ["0:19", "Power = 1 - beta"], ["0:28", "Empat faktor"], ["0:35", "Efek faktor-faktor"], ["0:43", "Power rendah"], ["0:54", "Hitung sampel sebelum penelitian"], ["1:03", "Penutup"]]
   },
   {
-    id: "video-omega3", jenis: "video",
-    judul: "Apa Itu Omega-3?", seri: "Biokimia Populer",
-    penulis: "Baharuddin", tahun: "2026", format: "Video · ±1 mnt",
-    ringkas: "Mengenal asam lemak omega-3 dan perannya bagi tubuh.",
-    sampul: "assets/sampul/video-omega3.jpg", tautan: ""
+    id: "video-e05", jenis: "video", rasio: "16/9", kursus: "kursus-biostat-e",
+    judul: "Satu Sisi vs Dua Sisi", seri: "Biostatistik Bagian E · E05",
+    penulis: "Baharuddin", tahun: "2026", format: "Video · 1:09", durasi: "1:09",
+    ringkas: "Kapan memilih uji satu sisi atau dua sisi, nilai kritis 1,96 vs 1,645, dan risikonya.",
+    sampul: "assets/sampul/video-e05.jpg", yt: "8N1ydzXWw9g",
+    bab: [["0:00", "Pembuka: satu atau dua arah"], ["0:09", "Uji dua sisi"], ["0:19", "Nilai kritis 1,96"], ["0:27", "Uji satu sisi (1,645)"], ["0:38", "Risiko penyalahgunaan"], ["0:45", "Aturan memilih"], ["0:55", "Nilai p satu sisi = setengah"], ["1:04", "Penutup"]]
+  },
+  {
+    id: "video-e06", jenis: "video", rasio: "16/9", kursus: "kursus-biostat-e",
+    judul: "Signifikan Statistik vs Bermakna Klinis", seri: "Biostatistik Bagian E · E06",
+    penulis: "Baharuddin", tahun: "2026", format: "Video · 1:06", durasi: "1:06",
+    ringkas: "p kecil belum tentu penting: membedakan signifikan statistik dan bermakna klinis.",
+    sampul: "assets/sampul/video-e06.jpg", yt: "OtS62PJ_RRA",
+    bab: [["0:00", "Pembuka: 2 mmHg, p < 0,001"], ["0:10", "Signifikan = bukti"], ["0:18", "Sampel sangat besar"], ["0:27", "Bermakna klinis"], ["0:35", "Sampel kecil"], ["0:45", "Besar efek dan CI"], ["0:53", "Ringkasan"], ["1:01", "Penutup"]]
   }
 ];

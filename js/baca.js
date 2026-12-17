@@ -33,12 +33,13 @@ window.Pembaca = (function () {
     if (cache.has(i)) return cache.get(i);
     const nama = `assets/baca/${karya.id}/p${String(i + 1).padStart(2, "0")}`;
     let u;
-    if (bebas(i)) u = nama + ".jpg";
+    const ext = B.ext || "jpg";
+    if (bebas(i)) u = nama + "." + ext;
     else {
       if (!kunci) return null;
       const r = await fetch(nama + ".enc"); if (!r.ok) throw new Error("gagal");
       const jelas = await buka(kunci, new Uint8Array(await r.arrayBuffer()));
-      u = URL.createObjectURL(new Blob([jelas], { type: "image/jpeg" }));
+      u = URL.createObjectURL(new Blob([jelas], { type: "image/" + (ext === "jpg" ? "jpeg" : ext) }));
     }
     cache.set(i, u); return u;
   }
@@ -50,12 +51,14 @@ window.Pembaca = (function () {
     <div class="rbar">
       <div class="rtitle"><small id="rSeri"></small><b id="rJudul"></b></div>
       <div class="rcount" id="rCount"></div>
+      <button class="rbtn" id="rZoom" aria-label="Perbesar halaman" title="Perbesar (atau klik dua kali halaman)">＋</button>
       <button class="rbtn" id="rFs" aria-label="Layar penuh">⤢</button>
       <button class="rbtn" id="rX" aria-label="Tutup">✕</button>
     </div>
     <div class="rstage" id="rStage">
       <button class="rnav l" id="rPrev" aria-label="Halaman sebelumnya">←</button>
       <div class="rpage" id="rPage"><div class="im fit" id="rImg"></div><div class="rload" id="rLoad"></div></div>
+      <div class="rhint" id="rHint">Geser untuk melihat bagian lain · klik dua kali untuk kembali</div>
       <div class="rlock" id="rLock" hidden>
         <div class="rlock-card">
           <div class="rlock-ic">🔒</div>
@@ -81,8 +84,35 @@ window.Pembaca = (function () {
     const on = $("#rStrip .on"); on && on.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
+  /* ---------- perbesar (zoom) & geser ---------- */
+  const ZOOM = 2.5;
+  let zoom = 1, zx = 0, zy = 0;
+  function terapZoom() {
+    const r = $("#rPage").getBoundingClientRect(), mx = r.width * (zoom - 1) / 2, my = r.height * (zoom - 1) / 2;
+    zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy));
+    $("#rImg").style.transform = zoom > 1 ? `translate(${zx}px,${zy}px) scale(${zoom})` : "";
+    el.classList.toggle("zoom", zoom > 1);
+    $("#rZoom").textContent = zoom > 1 ? "－" : "＋";
+    $("#rZoom").setAttribute("aria-label", zoom > 1 ? "Perkecil halaman" : "Perbesar halaman");
+  }
+  function aturZoom(z, cx = 0, cy = 0) {           // cx, cy: titik relatif ke tengah halaman
+    zoom = z; zx = -cx * (z - 1); zy = -cy * (z - 1); terapZoom();
+    if (z > 1) { petunjuk("Geser untuk melihat bagian lain · " + (sentuh ? "ketuk" : "klik") + " dua kali untuk kembali"); lacak("perbesar_halaman", { item_id: karya && karya.id }); }
+  }
+  const sentuh = matchMedia("(pointer:coarse)").matches;
+  function petunjuk(t, ms = 2400) { const h = $("#rHint"); h.textContent = t; h.classList.add("show"); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove("show"), ms); }
+  function titik(e) { const r = $("#rPage").getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; }
+  $("#rPage").addEventListener("dblclick", e => { if ($("#rPage").classList.contains("dim")) return; zoom > 1 ? aturZoom(1) : aturZoom(ZOOM, ...titik(e)); });
+  $("#rZoom").onclick = () => zoom > 1 ? aturZoom(1) : aturZoom(ZOOM);
+  let tarik = null;
+  $("#rPage").addEventListener("pointerdown", e => { if (zoom <= 1) return; tarik = { x: e.clientX, y: e.clientY, zx, zy }; el.classList.add("geser"); $("#rPage").setPointerCapture(e.pointerId); });
+  $("#rPage").addEventListener("pointermove", e => { if (!tarik) return; zx = tarik.zx + e.clientX - tarik.x; zy = tarik.zy + e.clientY - tarik.y; terapZoom(); });
+  const lepas = () => { tarik = null; el.classList.remove("geser"); };
+  $("#rPage").addEventListener("pointerup", lepas); $("#rPage").addEventListener("pointercancel", lepas);
+
   async function ke(i) {
     i = Math.max(0, Math.min(info.n - 1, i));
+    if (zoom > 1) aturZoom(1);
     arah = i >= cur ? 1 : -1; cur = i;
     $("#rCount").textContent = `${i + 1} / ${info.n}`;
     $("#rPrev").disabled = i === 0; $("#rNext").disabled = i === info.n - 1;
@@ -117,10 +147,11 @@ window.Pembaca = (function () {
     $("#rSeri").textContent = p.seri || ""; $("#rJudul").textContent = p.judul;
     el.classList.add("open"); document.body.style.overflow = "hidden";
     cur = 0; ukur(); ke(hal || 0);
+    setTimeout(() => petunjuk((sentuh ? "Ketuk" : "Klik") + " dua kali halaman, atau tombol ＋, untuk memperbesar", 3200), 900);
     lacak("baca_buka", { item_id: p.id, item_name: p.judul });
     return true;
   }
-  function tutup() { el.classList.remove("open"); if (document.fullscreenElement) document.exitFullscreen(); }
+  function tutup() { aturZoom(1); el.classList.remove("open"); if (document.fullscreenElement) document.exitFullscreen(); }
 
   $("#rPrev").onclick = () => ke(cur - 1); $("#rNext").onclick = () => ke(cur + 1);
   $("#rX").onclick = tutup;
@@ -144,12 +175,14 @@ window.Pembaca = (function () {
     if (e.target.tagName === "INPUT") { if (e.key === "Escape") tutup(); return; }
     if (e.key === "ArrowRight" || e.key === "PageDown") ke(cur + 1);
     if (e.key === "ArrowLeft" || e.key === "PageUp") ke(cur - 1);
-    if (e.key === "Escape") tutup();
+    if (e.key === "+" || e.key === "=") aturZoom(ZOOM);
+    if (e.key === "-" || e.key === "0") aturZoom(1);
+    if (e.key === "Escape") zoom > 1 ? aturZoom(1) : tutup();
   }, true);
   let tx = null;
   $("#rStage").addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
-  $("#rStage").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 45) ke(cur + (dx < 0 ? 1 : -1)); tx = null; });
-  addEventListener("resize", ukur);
+  $("#rStage").addEventListener("touchend", e => { if (tx === null || zoom > 1) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 45) ke(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  addEventListener("resize", () => { ukur(); if (zoom > 1) terapZoom(); });
 
   return { mulai, tutup, punya: id => !!B.karya[id], info: id => B.karya[id], terbuka: () => !!kunci, siap: pulih, get aktif() { return el.classList.contains("open"); } };
 })();
