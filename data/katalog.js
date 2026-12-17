@@ -52,6 +52,21 @@ window.KATALOG = [
     slide: { tag: "Buku Baru · Jilid 2", judul: "Statistik Inferensia: dari <em>sampel</em> ke populasi.", teks: "Selang kepercayaan, uji hipotesis, uji t, khi-kuadrat, dan regresi — 12 bab dengan kisah Ramadan, latihan, dan kunci jawaban." }
   },
   {
+    id: "buku-nonparametrik",
+    jenis: "buku",
+    judul: "Statistik Non-Parametrik: Peringkat, Pengujian dan Penerapan",
+    sub: "Dengan Studi Kasus dari Bulan Ramadan",
+    penulis: "Baharuddin",
+    tahun: "2026",
+    format: "PDF · 35 hlm",
+    seri: "Seri Statistika Jilid 3",
+    ringkas: "Lanjutan Jilid 2 dalam 12 bab: data ordinal dan peringkat, uji tanda, Wilcoxon, Mann–Whitney, Kruskal–Wallis, Friedman, khi-kuadrat kecocokan, uji eksak Fisher, McNemar, korelasi Spearman, uji runs, hingga peta memilih uji — dengan tokoh dan data yang sama seperti komik Edisi 3, lengkap dengan kunci jawaban dan tabel nilai kritis eksak.",
+    sampul: "assets/sampul/buku-nonparametrik.jpg",
+    latar: "assets/latar/buku-nonparametrik.jpg",
+    unggulan: true,
+    slide: { tag: "Buku Baru · Jilid 3", judul: "Statistik Non-Parametrik: saat data <em>tak mau diatur</em>.", teks: "Peringkat, Wilcoxon, Mann–Whitney, Kruskal–Wallis, Fisher, Spearman — 12 bab dengan kisah Ramadan, latihan, dan kunci jawaban." }
+  },
+  {
     id: "komik-1", jenis: "komik", edisi: 1,
     judul: "Statistik Dasar", sub: "Dari lapak takjil sampai toples kue Lebaran", seri: "Seri Komik Ramadan · Edisi 1",
     penulis: "Baharuddin", tahun: "2026", format: "Komik · 30 hlm",

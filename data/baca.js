@@ -3,8 +3,8 @@ window.BACA = {
  "bebas": 5,
  "ext": "webp",
  "iter": 300000,
- "garam": "l7zWqSJeO70+5ZLOzc8jMw==",
- "cek": "Nlpdtqi2EWHh4G961oAvNLZ6m6gCbffsyBR+0URRc42IfA==",
+ "garam": "f0F+JP5tm+LjBSbGmu42UQ==",
+ "cek": "vJZkn2X7Y+1P7KZ4WO7XgHzzfw47LQKjxeXlJ29B5EWKwQ==",
  "karya": {
   "buku-statistik": {
    "n": 37,
@@ -12,6 +12,11 @@ window.BACA = {
    "h": 2668
   },
   "buku-inferensia": {
+   "n": 35,
+   "w": 1760,
+   "h": 2668
+  },
+  "buku-nonparametrik": {
    "n": 35,
    "w": 1760,
    "h": 2668
