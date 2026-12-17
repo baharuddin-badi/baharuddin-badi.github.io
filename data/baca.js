@@ -2,8 +2,8 @@
 window.BACA = {
  "bebas": 5,
  "iter": 300000,
- "garam": "pkApGAe+cCV5S8SHsN0oJQ==",
- "cek": "z1k9utl+AdglBsKZQX9GHCdCgAA5VbueKz8Y0E+xSNpOrQ==",
+ "garam": "S8aO6a5wE1Rd7b0ucTVAUQ==",
+ "cek": "REJ7Fm/1DTd+NBSPC9eGxacfrPe8hphycvNMIj1Mb5UQjg==",
  "karya": {
   "buku-statistik": {
    "n": 36,

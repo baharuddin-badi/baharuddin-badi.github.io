@@ -2,7 +2,7 @@
 
 Situs katalog buku, komik, dan video pembelajaran statistik & biokimia.
 
-Repositori ini **hanya** berisi sampul kecil dan halaman pratinjau bertanda air. File lengkap (PDF, halaman komik resolusi penuh, video) tidak disimpan di sini; aksesnya diberikan melalui permintaan.
+Halaman 1–5 setiap karya terbuka untuk dibaca. Halaman selanjutnya disimpan terenkripsi (AES-256) dan hanya bisa dibuka dengan kode akses. PDF asli dan video tidak disimpan di sini.
 
 - Tambah atau ubah produk: `data/katalog.js`
 - Kontak (WhatsApp/email/media sosial): bagian `window.SITUS` di `data/katalog.js`
