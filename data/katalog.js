@@ -37,6 +37,21 @@ window.KATALOG = [
     slide: { tag: "Buku Baru · 2026", judul: "Statistik Dasar, <em>dijelaskan</em> dengan jernih.", teks: "Buku ajar 12 bab untuk mahasiswa kesehatan — dari data dan sampel sampai distribusi normal dan korelasi, lengkap dengan latihan." }
   },
   {
+    id: "buku-inferensia",
+    jenis: "buku",
+    judul: "Statistik Inferensia: Taksiran, Pengujian dan Penerapan",
+    sub: "Dengan Studi Kasus dari Bulan Ramadan",
+    penulis: "Baharuddin",
+    tahun: "2026",
+    format: "PDF · 35 hlm",
+    seri: "Seri Statistika Jilid 2",
+    ringkas: "Lanjutan Jilid 1 dalam 12 bab: distribusi sampling, teorema limit pusat, galat baku, selang kepercayaan untuk rata-rata dan proporsi, uji hipotesis dan nilai p, galat tipe I dan II, uji t satu sampel, dua sampel dan berpasangan, uji khi-kuadrat, hingga regresi linear — dengan tokoh dan data yang sama seperti komik Edisi 2, lengkap dengan kunci jawaban dan tabel nilai kritis.",
+    sampul: "assets/sampul/buku-inferensia.jpg",
+    latar: "assets/latar/buku-inferensia.jpg",
+    unggulan: true,
+    slide: { tag: "Buku Baru · Jilid 2", judul: "Statistik Inferensia: dari <em>sampel</em> ke populasi.", teks: "Selang kepercayaan, uji hipotesis, uji t, khi-kuadrat, dan regresi — 12 bab dengan kisah Ramadan, latihan, dan kunci jawaban." }
+  },
+  {
     id: "komik-1", jenis: "komik", edisi: 1,
     judul: "Statistik Dasar", sub: "Dari lapak takjil sampai toples kue Lebaran", seri: "Seri Komik Ramadan · Edisi 1",
     penulis: "Baharuddin", tahun: "2026", format: "Komik · 30 hlm",

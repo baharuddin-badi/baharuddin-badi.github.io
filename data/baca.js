@@ -3,11 +3,16 @@ window.BACA = {
  "bebas": 5,
  "ext": "webp",
  "iter": 300000,
- "garam": "pGdRmQNGf2JjH8Kgtr6HAA==",
- "cek": "00sZRTcptud3bW9E1aoFFfS9mktV/7XxnO3Ipuynq2DnBA==",
+ "garam": "l7zWqSJeO70+5ZLOzc8jMw==",
+ "cek": "Nlpdtqi2EWHh4G961oAvNLZ6m6gCbffsyBR+0URRc42IfA==",
  "karya": {
   "buku-statistik": {
    "n": 37,
+   "w": 1760,
+   "h": 2668
+  },
+  "buku-inferensia": {
+   "n": 35,
    "w": 1760,
    "h": 2668
   },
