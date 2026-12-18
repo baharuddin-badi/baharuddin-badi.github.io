@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis Kilat Statistik — Baharuddin Science Hub</title>
+<meta name="description" content="Kuis kilat penelitian, biostatistik, dan data: 5 soal, 3 menit, papan peringkat langsung. Soal berganti setiap 10 menit.">
+<link rel="canonical" href="https://baharuddin-badi.github.io/kuis.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kuis Kilat Statistik — Baharuddin Science Hub">
+<meta property="og:description" content="5 soal, 3 menit, papan peringkat langsung. Uji pemahaman penelitian, biostatistik, dan data Anda.">
+<meta property="og:image" content="https://baharuddin-badi.github.io/assets/og-kuis.jpg">
+<meta property="og:url" content="https://baharuddin-badi.github.io/kuis.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/ikon.png" type="image/png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XSN0M1W9R8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XSN0M1W9R8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kuis.css?v=1">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="./"><b>BS</b><span>Science Hub</span></a>
+    <a class="back" href="./">← Kembali ke Beranda</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i class="live"></i> Kuis Langsung</span>
+      <h1>Kuis Kilat <em>Statistik</em></h1>
+      <p>Lima soal, tiga menit. Jawab benar dan cepat untuk naik ke papan peringkat. Soal berganti setiap putaran, jadi selalu ada tantangan baru.</p>
+      <div class="chips"><span>📚 100 soal</span><span>🔬 Penelitian · 📊 Biostatistik · 🗂️ Data</span><span>⚡ Mudah · Sedang · Sulit</span></div>
+    </div>
+    <div class="putaran">
+      <small>Putaran aktif</small>
+      <div class="no" id="noPutaran">#—</div>
+      <small>Soal berganti dalam</small>
+      <div class="cd" id="cdPutaran">--:--</div>
+      <div class="bar"><i id="barPutaran"></i></div>
+      <div class="online"><i class="live"></i><span id="online">0</span>&nbsp;pemain di putaran ini · <span id="hariIni">0</span>&nbsp;hari ini</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="card" id="panggung"><p class="sub">Memuat kuis…</p></div>
+
+    <aside class="card papan">
+      <div class="kepala"><h2>Papan Peringkat</h2><span class="tag" style="color:var(--ok)"><i class="live"></i> Live</span></div>
+      <div class="tab" id="tab">
+        <button data-t="putaran" class="on">Putaran ini</button><button data-t="hari">Hari ini</button><button data-t="semua">Sepanjang masa</button>
+      </div>
+      <div class="kol"><span>#</span><span>Nama</span><span>Skor</span><span>Waktu</span></div>
+      <ol class="lb" id="lb"></ol>
+      <div class="ticker" id="ticker"></div>
+      <p class="catatan" style="margin-top:14px">Nama baru tampil sebagai <b>Anonim</b> sampai disetujui admin.</p>
+    </aside>
+  </div>
+</main>
+
+<footer>© Baharuddin Science Hub · Kuis Kilat Statistik</footer>
+
+<script src="data/soal.js?v=1"></script>
+<script src="js/firebase-config.js?v=1"></script>
+<script type="module" src="js/kuis.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Kuis — Baharuddin Science Hub</title>
+<link rel="icon" href="assets/ikon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kuis.css?v=1">
+<style>
+.adm{max-width:860px;margin:36px auto;display:grid;gap:20px}
+.adm .card h2{font-size:24px}
+.baris{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.baris .nm{flex:1;min-width:0}
+.baris .nm b{display:block}
+.baris .nm small{color:var(--muted);font-size:12.5px}
+.baris button{border:0;border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px}
+.ya{background:var(--ok);color:#fff}.tidak{background:#F3DED8;color:#8A3523}.abu{background:#fff;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.daftar{display:grid;gap:8px;margin-top:14px}
+.lencana{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--accent);color:var(--deep);font-size:12.5px;font-weight:800;margin-left:6px}
+code{background:var(--bg);padding:3px 7px;border-radius:7px;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="./"><b>BS</b><span>Admin Kuis</span></a><a class="back" href="kuis.html">Lihat halaman kuis →</a></div></header>
+<div class="wrap adm" id="isi"><div class="card"><p class="sub">Memuat…</p></div></div>
+
+<script src="js/firebase-config.js?v=1"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, connectAuthEmulator} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore, connectFirestoreEmulator, doc, getDoc, updateDoc, deleteDoc, writeBatch, collection, query, where, orderBy, limit, onSnapshot, getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("emu");
+const CFG = EMU ? {apiKey: "demo-key", authDomain: "demo-bsh.firebaseapp.com", projectId: "demo-bsh"} : window.FIREBASE_CONFIG;
+if (!CFG) { $("#isi").innerHTML = `<div class="card"><h2>Belum tersambung</h2><p class="sub">Konfigurasi Firebase belum diisi.</p></div>`; throw new Error("tanpa konfigurasi"); }
+const app = initializeApp(CFG), auth = getAuth(app), db = getFirestore(app);
+if (EMU) { connectAuthEmulator(auth, "http://127.0.0.1:9099", {disableWarnings: true}); connectFirestoreEmulator(db, "127.0.0.1", 8080); }
+if (EMU) getRedirectResult(auth).catch(e => console.error(e));
+
+function masuk() {
+  $("#isi").innerHTML = `<div class="card"><h2>Masuk sebagai admin</h2><p class="sub" style="margin:8px 0 18px">Gunakan akun Google yang terdaftar sebagai admin kuis.</p><button class="btn btn-brand" id="g">Masuk dengan Google</button></div>`;
+  // popup: paling andal untuk situs github.io; pengalihan hanya untuk uji emulator lokal
+  $("#g").onclick = () => (EMU ? signInWithRedirect : signInWithPopup)(auth, new GoogleAuthProvider()).catch(e => alert("Gagal masuk: " + e.message));
+}
+function bukanAdmin(u) {
+  $("#isi").innerHTML = `<div class="card"><h2>Akun ini belum terdaftar sebagai admin</h2>
+    <p class="sub" style="margin:8px 0">Untuk mendaftarkannya: buka Firebase Console → Firestore Database → buat koleksi <code>admin</code>, lalu tambahkan dokumen dengan <b>ID dokumen</b> berikut (isi bebas, misalnya <code>ok: true</code>):</p>
+    <p style="margin:14px 0"><code id="uid">${esc(u.uid)}</code> <button class="btn btn-line" id="salin" style="padding:8px 14px;font-size:13px">Salin</button></p>
+    <p class="sub">Setelah itu muat ulang halaman ini.</p><button class="btn btn-line" id="keluar" style="margin-top:16px">Keluar</button></div>`;
+  $("#salin").onclick = () => navigator.clipboard.writeText(u.uid).then(() => $("#salin").textContent = "Tersalin ✓");
+  $("#keluar").onclick = () => signOut(auth);
+}
+
+let pemain = [];
+function panel(u) {
+  $("#isi").innerHTML = `
+    <div class="card"><div class="kepala" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2>Persetujuan nama <span class="lencana" id="n">0</span></h2>
+      <span class="sub">${esc(u.email || "")} · <a href="#" id="keluar">keluar</a></span></div>
+      <p class="sub" style="margin-top:6px">Nama baru tampil sebagai <b>Anonim</b> sampai Anda setujui. Nama yang ditolak tetap anonim; skornya tetap dihitung.</p>
+      <div class="daftar" id="menunggu"></div></div>
+    <div class="card"><h2>Sudah disetujui</h2><div class="daftar" id="disetujui"></div></div>
+    <div class="card"><h2>Ditolak</h2><div class="daftar" id="ditolak"></div></div>
+    <div class="card"><h2>Skor terbaru</h2><p class="sub" style="margin-top:6px">Hapus skor yang mencurigakan (misalnya hasil kecurangan).</p><div class="daftar" id="skor"></div></div>`;
+  $("#keluar").onclick = e => { e.preventDefault(); signOut(auth); };
+  onSnapshot(collection(db, "pemain"), snap => { pemain = snap.docs.map(d => ({id: d.id, ...d.data()})); gambar(); }, e => alert(e.message));
+  onSnapshot(query(collection(db, "skor"), orderBy("ts", "desc"), limit(40)), snap => {
+    $("#skor").innerHTML = snap.docs.map(d => { const s = d.data(); const p = pemain.find(x => x.id === s.uid);
+      return `<div class="baris"><span class="nm"><b>${esc(s.tampil || "Anonim " + s.anon)}${p && !s.tampil ? ` <small>(${esc(p.nama)})</small>` : ""}</b><small>${s.skor} poin · ${s.benar}/5 benar · ${Math.round(s.waktu / 1000)} dtk · putaran #${s.putaran % 10000}</small></span><button class="abu" data-hapus="${d.id}">Hapus</button></div>`; }).join("") || `<p class="sub">Belum ada skor.</p>`;
+  });
+  $("#isi").addEventListener("click", aksi);
+}
+function gambar() {
+  const urut = st => pemain.filter(p => p.status === st).sort((a, b) => (b.dibuat?.seconds || 0) - (a.dibuat?.seconds || 0));
+  const item = (p, tombol) => `<div class="baris"><span class="nm"><b>${esc(p.nama)}</b><small>tampil sebagai ${p.status === "disetujui" ? esc(p.nama) : "Anonim " + p.anon}${p.dibuat ? " · daftar " + new Date(p.dibuat.seconds * 1000).toLocaleString("id-ID", {dateStyle: "medium", timeStyle: "short"}) : ""}</small></span>${tombol}</div>`;
+  const m = urut("menunggu");
+  $("#n").textContent = m.length;
+  $("#menunggu").innerHTML = m.map(p => item(p, `<button class="ya" data-a="disetujui" data-id="${p.id}">Setujui</button><button class="tidak" data-a="ditolak" data-id="${p.id}">Tolak</button>`)).join("") || `<p class="sub">Tidak ada nama yang menunggu. 🎉</p>`;
+  $("#disetujui").innerHTML = urut("disetujui").map(p => item(p, `<button class="tidak" data-a="ditolak" data-id="${p.id}">Cabut</button>`)).join("") || `<p class="sub">Belum ada.</p>`;
+  $("#ditolak").innerHTML = urut("ditolak").map(p => item(p, `<button class="ya" data-a="disetujui" data-id="${p.id}">Setujui</button>`)).join("") || `<p class="sub">Belum ada.</p>`;
+}
+async function aksi(e) {
+  const b = e.target.closest("button[data-a],button[data-hapus]"); if (!b) return;
+  b.disabled = true;
+  try {
+    if (b.dataset.hapus) { if (confirm("Hapus skor ini dari papan peringkat?")) await deleteDoc(doc(db, "skor", b.dataset.hapus)); else b.disabled = false; return; }
+    const p = pemain.find(x => x.id === b.dataset.id), st = b.dataset.a;
+    await updateDoc(doc(db, "pemain", p.id), {status: st});
+    // samakan nama tampil di semua skor pemain ini
+    const skor = await getDocs(query(collection(db, "skor"), where("uid", "==", p.id)));
+    for (let i = 0; i < skor.docs.length; i += 400) {
+      const batch = writeBatch(db);
+      skor.docs.slice(i, i + 400).forEach(d => batch.update(d.ref, {tampil: st === "disetujui" ? p.nama : null}));
+      await batch.commit();
+    }
+  } catch (err) { alert("Gagal: " + err.message); b.disabled = false; }
+}
+
+onAuthStateChanged(auth, async u => {
+  if (!u || u.isAnonymous) return masuk();
+  const a = await getDoc(doc(db, "admin", u.uid)).catch(() => null);
+  a && a.exists() ? panel(u) : bukanAdmin(u);
+});
+</script>
+</body>
+</html>
