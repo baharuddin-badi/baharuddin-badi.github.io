@@ -2,7 +2,8 @@
    KATALOG — Baharuddin Science Hub
    Tambah produk baru: salin satu blok { ... }, ubah isinya,
    lalu taruh gambarnya lewat siapkan_aset.py (jangan unggah file asli).
-   jenis: "buku" | "komik" | "video" | "kursus"
+   jenis: "buku" | "komik" | "video" | "kursus" | "aplikasi"
+   aplikasi: isi tautan (alamat aplikasi/repositori) dan tombol (teks tombolnya)
    video: isi yt (ID YouTube), durasi, bab [[waktu, judul]], kursus (id kursusnya)
    kursus: isi playlist (ID playlist YouTube) dan episode [id video berurutan]
    unggulan: true  -> ikut tampil di slideshow atas
@@ -154,5 +155,20 @@ window.KATALOG = [
     ringkas: "p kecil belum tentu penting: membedakan signifikan statistik dan bermakna klinis.",
     sampul: "assets/sampul/video-e06.jpg", yt: "OtS62PJ_RRA",
     bab: [["0:00", "Pembuka: 2 mmHg, p < 0,001"], ["0:10", "Signifikan = bukti"], ["0:18", "Sampel sangat besar"], ["0:27", "Bermakna klinis"], ["0:35", "Sampel kecil"], ["0:45", "Besar efek dan CI"], ["0:53", "Ringkasan"], ["1:01", "Penutup"]]
+  },
+  {
+    id: "aplikasi-bibliometrika",
+    jenis: "aplikasi",
+    judul: "Bibliometrika: Aplikasi Analisis Bibliometrik & Pemetaan Sains",
+    sub: "Mesin Python dengan opsi R/bibliometrix",
+    penulis: "Baharuddin",
+    tahun: "2026",
+    format: "Aplikasi web · v0.2 pra-rilis",
+    seri: "Aplikasi Riset",
+    ringkas: "Aplikasi lokal untuk analisis bibliometrik: impor Scopus, WoS, PubMed dan RIS, pembersihan kata kunci, indikator kinerja, hukum Lotka, Bradford dan Price, proyeksi pertumbuhan, serta peta jaringan VOS, peta tematik, peta dunia dan laporan LaTeX. Antarmuka dwibahasa (Indonesia/Inggris). Masih pra-rilis: repositori privat dan dikunci sandi.",
+    sampul: "assets/sampul/aplikasi-bibliometrika.jpg",
+    tautan: "https://github.com/baharuddin-badi/bibliometrika",
+    tombol: "Buka di GitHub",
+    akses: "Pra-rilis · repositori privat + sandi"
   }
 ];

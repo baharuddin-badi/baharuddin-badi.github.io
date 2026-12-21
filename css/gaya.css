@@ -125,7 +125,7 @@ section{padding:110px 0}
 
 /* kategori */
 .cats{background:var(--bg2)}
-.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.catgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .cat{background:var(--card);border-radius:22px;padding:30px 26px;position:relative;overflow:hidden;transition:.35s var(--ease);cursor:pointer;text-align:left;border:0;color:inherit}
 .cat::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:color-mix(in srgb,var(--accent) 24%,transparent);transition:.5s var(--ease)}
 .cat:hover{transform:translateY(-6px)}

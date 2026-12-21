@@ -14,7 +14,9 @@
     video: { label: "Video", jamak: "Video Pembelajaran", ket: "Video singkat: satu konsep sekitar satu menit.", ar: "16/9", kelas: "wide",
              ikon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' },
     kursus:{ label: "Kursus", jamak: "Kursus Video", ket: "Seri video berurutan, ditonton seperti di kelas.", ar: "16/9", kelas: "wide",
-             ikon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' }
+             ikon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>' },
+    aplikasi:{ label: "Aplikasi", jamak: "Aplikasi Riset", ket: "Perangkat lunak untuk analisis data penelitian.", ar: "2/3", kelas: "",
+             ikon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="17" r="3"/><path d="M8.2 8.3l2.4 6M16.6 7.5l-3.3 7.1M8.5 7l7.5-.8"/></svg>' }
   };
   const label = p => p.seri || JENIS[p.jenis].label;
   const tonton = p => p.jenis === "video" || p.jenis === "kursus";
@@ -225,18 +227,20 @@
     $("#mSub").textContent = p.sub || (p.penulis + " · " + p.tahun);
     $("#mDesc").textContent = p.ringkas;
     const nh = window.BACA && BACA.karya[p.id];
-    $("#mFacts").innerHTML = [["Jenis", JENIS[p.jenis].label], ["Format", p.format], ["Penulis", p.penulis], nh ? ["Akses", `${BACA.bebas} hlm gratis · ${nh.n} hlm dengan kode`] : ["Tahun", p.tahun]]
+    $("#mFacts").innerHTML = [["Jenis", JENIS[p.jenis].label], ["Format", p.format], ["Penulis", p.penulis], nh ? ["Akses", `${BACA.bebas} hlm gratis · ${nh.n} hlm dengan kode`] : p.akses ? ["Akses", p.akses] : ["Tahun", p.tahun]]
       .map(([a, b]) => `<div><small>${a}</small>${esc(b)}</div>`).join("");
     const bi = window.Pembaca && Pembaca.info(p.id);
     $("#mPv").innerHTML = bi ? `<h5>Baca ${BACA.bebas} halaman pertama gratis</h5><div class="pvrow">${[0, 1, 2].map(i =>
       `<button data-baca="${i}" aria-label="Baca halaman ${i + 1}"><div class="im" style="background-image:url(assets/baca/${p.id}/p0${i + 1}.${BACA.ext || "jpg"})"></div></button>`).join("")}</div>` : "";
-    $("#mLock").innerHTML = bi
+    $("#mLock").innerHTML = p.jenis === "aplikasi"
+      ? `🔒 <span>Aplikasi masih pra-rilis. Repositorinya privat dan aplikasinya dikunci sandi; akses diberikan melalui permintaan.</span>`
+      : bi
       ? `🔓 <span>Halaman 1–${BACA.bebas} terbuka untuk semua. Halaman ${BACA.bebas + 1}–${bi.n} memerlukan <b>kode akses</b>.</span>`
       : `🔒 <span>Yang tampil di sini hanya pratinjau. Versi lengkap diberikan melalui permintaan akses.</span>`;
     const akses = linkAkses(p.judul);
     $("#mActs").innerHTML =
       (bi ? `<button class="btn btn-acc" data-baca="0">📖 Mulai Membaca</button>` : "") +
-      (p.tautan ? `<a class="btn btn-acc" data-ev="tonton" href="${esc(p.tautan)}" target="_blank" rel="noopener">▶ Tonton</a>` : "") +
+      (p.tautan ? `<a class="btn btn-acc" data-ev="${p.jenis === "aplikasi" ? "buka_aplikasi" : "tonton"}" href="${esc(p.tautan)}" target="_blank" rel="noopener">${esc(p.tombol || "▶ Tonton")}</a>` : "") +
       (akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</a>`
              : `<button class="btn btn-dark" data-ev="minta_akses" data-toast="Kontak permintaan akses segera tersedia.">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</button>`) +
       `<button class="btn" style="background:var(--bg2)" data-ev="bagikan" data-share>Bagikan</button>`;
