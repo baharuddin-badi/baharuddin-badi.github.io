@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pukul Jawaban</title><meta name="description" content="Kuis hewan, angka, dan pengetahuan umum untuk kelas 2 SD. Pukul jawaban yang benar di depan kamera.">
+<link rel="icon" href="data:,">
+<!-- Hanya boleh memuat berkas dari situs ini, sehingga gambar kamera tidak bisa dikirim ke tempat lain. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:">
+<link rel="canonical" href="https://baharuddin-badi.github.io/game-kamera-anak/pukul.html"><meta property="og:type" content="website"><meta property="og:url" content="https://baharuddin-badi.github.io/game-kamera-anak/pukul.html"><meta property="og:title" content="Pukul Jawaban"><meta property="og:description" content="Kuis hewan, angka, dan pengetahuan umum untuk kelas 2 SD. Pukul jawaban yang benar di depan kamera."><meta property="og:image" content="https://baharuddin-badi.github.io/game-kamera-anak/pratinjau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="gaya.css">
+<style>
+.pad{position:absolute;width:clamp(150px,23vw,320px);height:clamp(130px,30vh,280px);border-radius:36px;display:grid;place-content:center;justify-items:center;gap:4px;padding:10px;font-size:clamp(22px,2.7vw,38px);line-height:1.05;box-shadow:0 12px 0 #20264d55;z-index:2;translate:-50% -50%;transition:opacity .25s,scale .15s}
+.pad span{font-size:clamp(52px,7vw,96px);line-height:1.1}.pad.angka{font-size:clamp(56px,8vw,112px)}
+.pad:nth-child(1){left:16%;top:56%}.pad:nth-child(2){left:50%;top:80%}.pad:nth-child(3){left:84%;top:56%}
+.pad:disabled{opacity:1}.pad.salah{opacity:.25;scale:.85}.pad.benar{scale:1.12;background:var(--hijau);color:#fff;z-index:3}
+#waktu{position:absolute;left:0;bottom:0;height:8px;background:var(--biru);width:100%;transform-origin:left}
+#info{position:absolute;left:50%;top:46%;translate:-50% -50%;background:var(--tinta);color:#fff;border-radius:22px;padding:14px 26px;font-size:24px;text-align:center;width:max-content;max-width:min(38vw,520px);z-index:3}
+@media(max-width:700px){.pad{width:42vw;height:170px}.pad:nth-child(1){left:26%;top:50%}.pad:nth-child(2){left:50%;top:79%}.pad:nth-child(3){left:74%;top:50%}#info{top:34%;max-width:88vw;font-size:19px}}
+</style></head><body>
+<video id="video" playsinline muted></video><canvas id="kanvas"></canvas>
+<section class="layar" id="awal"><div class="kartu"><h1>Pukul Jawaban</h1><p>Dengarkan soalnya, lalu pukul jawaban yang benar!</p>
+<button class="b" id="kam">📷 Nyalakan kamera</button><p class="pesan" id="pesan" role="status"></p>
+<div class="pilih"><button class="kena m" data-tema="hewan"><span>🦁</span>Hewan</button><button class="kena k" data-tema="angka"><span>🔢</span>Angka</button><button class="kena h" data-tema="umum"><span>🌏</span>Umum</button><button class="kena" style="background:#e6d8ff" data-tema="campur"><span>🎲</span>Campur</button></div>
+<p class="kecil">Untuk orang tua dan guru: gambar kamera diolah di perangkat ini, tidak direkam dan tidak dikirim. Saat kamera pertama kali dinyalakan, sekitar 11&nbsp;MB diunduh.</p></div></section>
+<section id="main" hidden><div class="atas"><a class="pulang" href="pukul.html" aria-label="Kembali ke awal">🏠</a><div class="nilai"><small>Soal</small><span id="no"></span></div><div class="kotak"><div id="soal"></div><div id="waktu"></div></div><div class="nilai kanan"><small>Poin</small><span id="poin">0</span></div><button id="bisu" aria-label="Matikan suara">🔊</button></div>
+<div id="pads"></div><div id="info" role="status" hidden></div></section>
+<section class="layar" id="akhir" hidden><div class="kartu"><h2 id="hasil"></h2><div class="bintang" id="bintang"></div><p id="rinci"></p><div class="pilih"><button class="kena h" id="lagi"><span>🔁</span>Main lagi</button><button class="kena k" id="ganti"><span>🎯</span>Ganti tema</button></div></div></section>
+<script type="module" src="pukul.js"></script></body></html>

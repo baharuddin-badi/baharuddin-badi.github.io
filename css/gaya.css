@@ -425,5 +425,6 @@ footer .logo{color:var(--ink);margin-bottom:14px}
 .kamajak img{display:block;width:100%;height:auto;border-radius:24px}
 .kamajak h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
 .kamajak p{line-height:1.65;margin-bottom:24px;max-width:52ch}
-@media (max-width:900px){.kamajak{grid-template-columns:1fr;gap:26px}}
+.kamajak.balik{grid-template-columns:.85fr 1.15fr}
+@media (max-width:900px){.kamajak,.kamajak.balik{grid-template-columns:1fr;gap:26px}.kamajak.balik>a{order:-1}}
 @media (min-width:961px) and (max-width:1180px){.menu{gap:20px}}

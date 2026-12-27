@@ -1,5 +1,5 @@
-const W = {A: '#5fce8b', T: '#ff7a6b', G: '#ffc64d', C: '#62aefc', U: '#d48bf2'};
-const N = {A: 'Adenin', T: 'Timin', G: 'Guanin', C: 'Sitosin', U: 'Urasil'};
+export const W = {A: '#5fce8b', T: '#ff7a6b', G: '#ffc64d', C: '#62aefc', U: '#d48bf2'};
+export const N = {A: 'Adenin', T: 'Timin', G: 'Guanin', C: 'Sitosin', U: 'Urasil'};
 const purin = b => b === 'A' || b === 'G', ikatan = b => 'GC'.includes(b) ? 3 : 2;
 // Cetakan ditulis 3′→5′ dari kiri, jadi untai baru terbaca 5′→3′ dari kiri.
 const SOAL = ['TACGGA', 'TACAAG', 'TACCGT', 'TACTTC'];
@@ -21,7 +21,7 @@ export class Basa {
   pasangan(b) { return {A: this.rna ? 'U' : 'T', T: 'A', G: 'C', C: 'G'}[b]; }
   get selesai() { return this.isi.every(Boolean); }
   mulai(rna) { this.rna = rna; this.isi = Array(6).fill(null); this.bawa.clear(); this.gambar(); this.ubah(); }
-  lanjut() { this.no++; this.mulai(this.rna); }
+  aksi() { this.no++; this.mulai(this.rna); }
   panel() {
     const jadi = this.isi.filter(Boolean).length, h = this.isi.reduce((s, b) => s + (b ? ikatan(b) : 0), 0);
     const untai = this.isi.map(b => b || '·').join('');

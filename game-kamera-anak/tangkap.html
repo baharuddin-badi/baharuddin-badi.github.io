@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tangkap & Hitung</title><meta name="description" content="Tangkap apel sampai jumlahnya pas dengan jawaban soal. Latihan hitung dan nilai tempat kelas 2 SD.">
+<link rel="icon" href="data:,">
+<!-- Hanya boleh memuat berkas dari situs ini, sehingga gambar kamera tidak bisa dikirim ke tempat lain. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:">
+<link rel="canonical" href="https://baharuddin-badi.github.io/game-kamera-anak/tangkap.html"><meta property="og:type" content="website"><meta property="og:url" content="https://baharuddin-badi.github.io/game-kamera-anak/tangkap.html"><meta property="og:title" content="Tangkap & Hitung"><meta property="og:description" content="Tangkap apel sampai jumlahnya pas dengan jawaban soal. Latihan hitung dan nilai tempat kelas 2 SD."><meta property="og:image" content="https://baharuddin-badi.github.io/game-kamera-anak/pratinjau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="gaya.css">
+<style>
+#baki{position:absolute;left:14px;bottom:14px;background:var(--kertas);border-radius:24px;padding:14px 18px;z-index:3;display:flex;gap:18px;align-items:flex-end}
+#baki h2{font-size:18px;margin-bottom:8px}.bingkai{display:grid;grid-template-columns:repeat(5,44px);gap:5px}.bingkai i{height:44px;border-radius:10px;background:#20264d14;display:grid;place-items:center;font:normal 30px/1 sans-serif}
+#puluhan{display:flex;gap:6px;min-width:48px;min-height:93px;align-items:flex-end;flex-wrap:wrap;max-width:220px}#puluhan i{width:48px;height:60px;border-radius:12px 12px 18px 18px;background:#8a4fd8;color:#fff;font:800 22px/60px Grandstander,sans-serif;text-align:center}
+#aksi{position:absolute;right:16px;bottom:16px;display:grid;gap:16px;z-index:3}#aksi button{width:clamp(130px,15vw,200px);padding:20px 10px;font-size:26px}#aksi span{display:block;font-size:46px;line-height:1.1}
+#info{position:absolute;left:50%;top:44%;translate:-50% -50%;background:var(--tinta);color:#fff;border-radius:22px;padding:16px 28px;font-size:26px;text-align:center;width:max-content;max-width:min(70vw,620px);z-index:6}
+@media(max-width:700px){#baki{gap:10px;padding:10px}.bingkai{grid-template-columns:repeat(5,30px)}.bingkai i{height:30px;font-size:20px}#puluhan{max-width:112px;min-height:65px}#puluhan i{width:32px;height:42px;font-size:16px;line-height:42px}#aksi{right:10px;gap:10px}#aksi button{width:92px;font-size:17px;padding:10px 4px}#aksi span{font-size:30px}#info{font-size:20px;max-width:88vw}}
+</style></head><body>
+<video id="video" playsinline muted></video><canvas id="kanvas"></canvas>
+<section class="layar" id="awal"><div class="kartu"><h1>Tangkap &amp; Hitung</h1><p>Hitung soalnya. Tangkap apel sampai jumlahnya pas, lalu bunyikan lonceng!</p>
+<button class="b" id="kam">📷 Nyalakan kamera</button><p class="pesan" id="pesan" role="status"></p>
+<div class="pilih"><button class="kena h" data-tingkat="1"><span>🍎</span>Sampai 10</button><button class="kena k" data-tingkat="2"><span>🍎🍎</span>Sampai 30</button><button class="kena m" data-tingkat="3"><span>🍎🍎🍎</span>Sampai 70</button></div>
+<p class="kecil">Untuk orang tua dan guru: gambar kamera diolah di perangkat ini, tidak direkam dan tidak dikirim. Saat kamera pertama kali dinyalakan, sekitar 11&nbsp;MB diunduh.</p></div></section>
+<section id="main" hidden><div class="atas"><a class="pulang" href="tangkap.html" aria-label="Kembali ke awal">🏠</a><div class="nilai"><small>Soal</small><span id="no"></span></div><div class="kotak"><div id="soal"></div></div><div class="nilai kanan"><small>Bintang</small><span id="poin">0</span></div><button id="bisu" aria-label="Matikan suara">🔊</button></div>
+<div id="baki"><div id="kotakPuluh"><h2>Puluhan</h2><div id="puluhan"></div></div><div><h2>Satuan</h2><div class="bingkai" id="satuan"></div></div></div>
+<div id="aksi"><button class="kena k" id="buang"><span>↩️</span>Buang</button><button class="kena h" id="selesai"><span>🔔</span>Selesai</button></div><div id="info" role="status" hidden></div></section>
+<section class="layar" id="akhir" hidden><div class="kartu"><h2 id="hasil"></h2><div class="bintang" id="bintang"></div><p id="rinci"></p><div class="pilih"><button class="kena h" id="lagi"><span>🔁</span>Main lagi</button><button class="kena k" id="ganti"><span>🎯</span>Ganti tingkat</button></div></div></section>
+<script type="module" src="tangkap.js"></script></body></html>

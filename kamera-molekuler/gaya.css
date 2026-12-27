@@ -5,14 +5,15 @@
 html{height:100%;background:var(--tinta)}
 [hidden]{display:none!important}
 body{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 58% 45%,#4b1c2e,var(--tinta) 68%);color:var(--gading);font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
-#video,#redup,#tiga,#basa,#tangan{position:absolute;inset:0;width:100%;height:100%}
+#video,#redup,#tiga,#basa,#dogma,#tangan{position:absolute;inset:0;width:100%;height:100%}
 #video{object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .5s}
 .hidup #video{opacity:1}
 #redup{background:#1c0c13;opacity:0}.hidup #redup{opacity:.62}
 #tiga{touch-action:none;cursor:grab}#tiga:active{cursor:grabbing}
-#basa{touch-action:none;padding:80px 24px 120px 350px}
+#basa,#dogma{touch-action:none;padding:80px 24px 120px 350px}
+#dogma{cursor:grab;overflow:visible}#dogma text{font-family:inherit;user-select:none}
 #tangan{pointer-events:none;z-index:9}
-body[data-mode=jelajah] #basa,body[data-mode=basa] #tiga{display:none}
+body:not([data-mode=basa]) #basa,body:not([data-mode=dogma]) #dogma,body:not([data-mode=jelajah]) #tiga{display:none}
 header{position:absolute;top:0;left:0;right:0;padding:20px 24px;display:flex;align-items:center;gap:28px;pointer-events:none}
 header>*{pointer-events:auto}
 h1{font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
@@ -53,9 +54,11 @@ footer{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-ite
  #info{left:14px;right:14px;width:auto;bottom:132px;max-height:27vh;padding:14px 16px}#info h2{font-size:20px}
  footer{left:14px;right:14px;bottom:12px;flex-direction:column;align-items:flex-start;gap:6px}#petunjuk{order:-1;margin:0;text-align:left;font-size:13px}
  .grup{max-width:100%;overflow:auto}button{padding:11px 13px;font-size:15px}
- #basa{padding:130px 8px calc(27vh + 150px)}
+ #basa,#dogma{padding:130px 8px calc(27vh + 150px)}
 }
 @media(max-width:900px){header{gap:6px 10px}h1{font-size:18px}}
 @media(max-width:480px){#hub{font-size:14px}#info p:not(.sumber){font-size:14px}#info dl{margin:8px 0;font-size:14px}}
 @media(max-width:900px){#kamera{margin-left:auto}nav{width:auto}#hub{order:4}#pesan{top:134px;width:max-content;max-width:calc(100vw - 28px)}}
 @media(max-width:480px){nav button{padding:11px 10px}header{gap:8px 6px}}
+@media(max-width:480px){h1{font-size:16px}#hub{order:0}#hub span{display:none}#kamera{margin-left:0}nav{width:100%;justify-content:space-between}nav button{font-size:14px;padding:11px 9px}}
+@media(max-width:900px){#info button{position:sticky;bottom:0;margin-top:8px}}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kamera Molekuler — Baharuddin Science Hub</title>
-<meta name="description" content="Putar DNA, hemoglobin, dan insulin dengan gerakan tangan di depan kamera, lalu salin DNA dan buat mRNA sendiri.">
+<meta name="description" content="Putar DNA, hemoglobin, dan insulin dengan gerakan tangan di depan kamera, lalu salin DNA menjadi mRNA dan rangkai proteinnya.">
 <meta name="theme-color" content="#1c0c13">
 <!-- Hanya boleh memuat berkas dari situs ini, sehingga gambar kamera tidak bisa dikirim ke tempat lain. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:">
@@ -17,10 +17,11 @@
 <video id="video" playsinline muted></video><div id="redup"></div>
 <canvas id="tiga"></canvas>
 <svg id="basa" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" aria-label="Latihan pasangan basa"></svg>
+<svg id="dogma" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" aria-label="Dogma sentral: DNA ke mRNA ke protein"></svg>
 <header>
   <h1>Kamera Molekuler</h1>
-  <nav aria-label="Mode"><button data-mode="jelajah" aria-pressed="true">Jelajah molekul</button><button data-mode="basa" aria-pressed="false">Pasangan basa</button></nav>
-  <a id="hub" href="../">Science Hub</a>
+  <nav aria-label="Mode"><button data-mode="jelajah" aria-pressed="true">Jelajah molekul</button><button data-mode="basa" aria-pressed="false">Pasangan basa</button><button data-mode="dogma" aria-pressed="false">Dogma sentral</button></nav>
+  <a id="hub" href="../"><span>Science </span>Hub</a>
   <button id="kamera">Nyalakan kamera</button>
 </header>
 <aside id="info" aria-live="polite"></aside>
