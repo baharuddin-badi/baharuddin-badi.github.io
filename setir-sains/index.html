@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setir Sains</title><meta name="description" content="Game balap sains: pegang setir di depan kamera, lalu arahkan mobil ke gerbang jawaban yang benar.">
+<link rel="icon" href="data:,">
+<!-- Hanya boleh memuat berkas dari situs ini, sehingga gambar kamera tidak bisa dikirim ke tempat lain. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:">
+<link rel="canonical" href="https://baharuddin-badi.github.io/setir-sains/"><meta property="og:type" content="website"><meta property="og:url" content="https://baharuddin-badi.github.io/setir-sains/"><meta property="og:title" content="Setir Sains"><meta property="og:description" content="Pegang setir di depan kamera, lalu arahkan mobil ke gerbang jawaban yang benar."><meta property="og:image" content="https://baharuddin-badi.github.io/setir-sains/pratinjau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="gaya.css">
+<style>
+body{background:#8fd6f5}
+#dunia{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#layarKamera{position:absolute;right:18px;bottom:18px;width:clamp(120px,17vw,250px);border-radius:18px;overflow:hidden;z-index:3;background:#20264d;box-shadow:0 6px 0 #20264d55;display:none}
+.kamera #layarKamera{display:block}#layarKamera video,#layarKamera canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#layarKamera video{transform:scaleX(-1);opacity:.85}
+#setir{position:absolute;left:50%;bottom:calc(-1*clamp(75px,8.5vw,115px));width:clamp(150px,17vw,230px);translate:-50% 0;z-index:3;pointer-events:none}
+#pilihan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+#pilihan b{border-radius:16px;padding:9px 8px;font:800 clamp(17px,2vw,27px)/1.15 Grandstander,sans-serif;color:#fff;border:4px solid transparent;transition:opacity .2s,border-color .1s}
+#pilihan b:nth-child(1){background:var(--merah)}#pilihan b:nth-child(2){background:var(--kuning);color:var(--tinta)}#pilihan b:nth-child(3){background:var(--biru)}
+#pilihan b.aku{border-color:var(--tinta)}#pilihan b.betul{background:var(--hijau);color:#fff}#pilihan b.redup{opacity:.3}
+#fakta{position:absolute;left:50%;top:clamp(190px,30vh,260px);translate:-50% 0;z-index:3;background:var(--kertas);border-radius:24px;padding:16px 28px;width:max-content;max-width:min(680px,90vw);text-align:center;font-size:clamp(19px,2vw,26px);line-height:1.35}
+#fakta b{display:block;font:800 1.25em/1.2 Grandstander,sans-serif}#fakta.ya b{color:#14804a}#fakta.tidak b{color:#c93326}
+#laju{position:absolute;left:18px;bottom:18px;z-index:3}
+#saran{position:absolute;left:50%;bottom:clamp(150px,24vh,220px);translate:-50% 0;z-index:3;background:var(--tinta);color:#fff;border-radius:18px;padding:10px 20px;font-size:20px;text-align:center;width:max-content;max-width:88vw}
+.cara{display:flex;gap:18px;align-items:center;justify-content:center;text-align:left}.cara svg{width:120px;flex:none}
+.kartu{max-height:100%}
+@media(max-width:700px){#pilihan{gap:6px}#pilihan b{font-size:15px;padding:7px 4px;border-width:3px}#fakta{top:240px;padding:12px 18px}#setir{bottom:-70px}#laju{left:10px;bottom:10px}#layarKamera{right:10px;bottom:10px;width:74px}.cara svg{width:84px}}
+@media(prefers-reduced-motion:reduce){#pilihan b{transition:none}}
+</style></head><body>
+<canvas id="dunia"></canvas>
+<canvas id="kanvas"></canvas>
+<div id="layarKamera"><video id="video" playsinline muted></video><canvas id="tanda"></canvas></div>
+<section class="layar" id="awal"><div class="kartu"><h1>Setir Sains</h1>
+<div class="cara"><svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-14 60 45)"><circle cx="60" cy="45" r="32" fill="none" stroke="#20264d" stroke-width="9"/><path d="M30 45h60M60 45v30" stroke="#20264d" stroke-width="8"/><circle cx="28" cy="45" r="11" fill="#ffc928" stroke="#20264d" stroke-width="3"/><circle cx="92" cy="45" r="11" fill="#ffc928" stroke="#20264d" stroke-width="3"/></g></svg>
+<p style="margin:0">Angkat kedua tangan seperti memegang setir. Miringkan untuk berbelok, lalu lewati gerbang dengan jawaban yang benar.</p></div>
+<button class="b" id="kam">📷 Nyalakan kamera</button><p class="pesan" id="pesan" role="status"></p>
+<div class="pilih"><button class="kena h" data-paket="sd"><span>🚀</span>Sains SD</button><button class="kena k" data-paket="bio"><span>🧬</span>Biokimia</button></div>
+<p class="kecil">Tanpa kamera: pakai tombol panah, mouse, atau geser jari. Gambar kamera diolah di perangkat ini, tidak direkam dan tidak dikirim. Saat kamera pertama kali dinyalakan, sekitar 11&nbsp;MB diunduh.</p><p class="kecil"><a href="https://baharuddin-badi.github.io/">Baharuddin Science Hub</a></p></div></section>
+<section id="main" hidden><div class="atas"><a class="pulang" href="./" aria-label="Kembali ke awal">🏠</a><div class="nilai"><small>Gerbang</small><span id="no"></span></div><div class="kotak"><div id="soal"></div><div id="pilihan"></div></div><div class="nilai kanan"><small>Poin</small><span id="poin">0</span></div><button id="bisu" aria-label="Matikan suara">🔊</button></div>
+<div id="fakta" role="status" hidden></div><div id="saran" role="status" hidden></div>
+<div class="nilai" id="laju"><small>km/jam</small><span id="kmj">0</span></div>
+<svg id="setir" viewBox="0 0 200 200" aria-hidden="true"><g id="roda"><circle cx="100" cy="100" r="82" fill="none" stroke="#20264d" stroke-width="22"/><circle cx="100" cy="100" r="82" fill="none" stroke="#4c5279" stroke-width="5"/><path d="M22 100h156M100 100v76" stroke="#20264d" stroke-width="20"/><circle cx="100" cy="100" r="28" fill="#ff5d4d" stroke="#20264d" stroke-width="7"/><path d="M100 10v20" stroke="#ffc928" stroke-width="9"/></g></svg></section>
+<section class="layar" id="akhir" hidden><div class="kartu"><h2 id="hasil"></h2><div class="bintang" id="bintang"></div><p id="rinci"></p><div class="pilih"><button class="kena h" id="lagi"><span>🔁</span>Main lagi</button><button class="kena k" id="ganti"><span>🎯</span>Ganti tema</button></div></div></section>
+<script type="module" src="setir.js"></script></body></html>
