@@ -19,15 +19,15 @@ const bukaGzip = b => new Response(new Blob([b]).stream().pipeThrough(new Decomp
 const TULANG = [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]];
 const jarak = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-const LEPAS = 110;
+const LEPAS = 75;
 
 // Saringan One Euro: kuat saat tangan diam (menghapus getaran), ringan saat bergerak cepat (tidak tertinggal).
 class Saring {
   isi(x, t) {
     if (this.x === undefined) { this.x = this.m = x; this.v = 0; this.t = t; return x; }
     const dt = Math.min(.1, Math.max(.004, (t - this.t) / 1000)), a = f => 1 / (1 + 1 / (2 * Math.PI * f * dt));
-    this.v += ((x - this.m) / dt - this.v) * a(1); this.m = x; this.t = t;
-    return this.x += (x - this.x) * a(1 + .007 * Math.abs(this.v));
+    this.v += ((x - this.m) / dt - this.v) * a(1.6); this.m = x; this.t = t;
+    return this.x += (x - this.x) * a(1.3 + .014 * Math.abs(this.v));
   }
 }
 
@@ -125,7 +125,7 @@ export class Pelacak {
     if (k.width !== innerWidth * d || k.height !== innerHeight * d) { k.width = innerWidth * d; k.height = innerHeight * d; }
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight); c.lineCap = c.lineJoin = 'round';
     // Kerangka digambar mengikuti laju layar, meluncur di antara dua gambar kamera.
-    const t = performance.now(), a = 1 - Math.exp(-Math.min(60, t - (this.tg || t)) / 28); this.tg = t;
+    const t = performance.now(), a = 1 - Math.exp(-Math.min(60, t - (this.tg || t)) / 16); this.tg = t;
     for (const h of this.tangan.values()) {
       const luncur = (q, z) => q ? {x: q.x + (z.x - q.x) * a, y: q.y + (z.y - q.y) * a} : {x: z.x, y: z.y};
       h.g = h.p.map((z, i) => luncur(h.g?.[i], z)); h.k = luncur(h.k, h);

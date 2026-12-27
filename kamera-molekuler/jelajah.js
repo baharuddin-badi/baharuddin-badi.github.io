@@ -168,7 +168,7 @@ export class Jelajah {
   zoom(f) { this.sisa.z += Math.log(f); this.diam = performance.now(); }
   // Gerakan ditabung lalu dijalankan bertahap tiap bingkai, sehingga molekul meluncur dan tidak tersentak.
   luncurkan(dt) {
-    const s = this.sisa, a = 1 - Math.exp(-dt / 75); if (Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.z) < 1e-5) return;
+    const s = this.sisa, a = 1 - Math.exp(-dt / 42); if (Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.z) < 1e-5) return;
     this.g.rotateOnWorldAxis(new T.Vector3(0, 1, 0), s.x * a); this.g.rotateOnWorldAxis(new T.Vector3(1, 0, 0), s.y * a);
     this.g.scale.setScalar(Math.min(5, Math.max(.4, this.g.scale.x * Math.exp(s.z * a))));
     s.x -= s.x * a; s.y -= s.y * a; s.z -= s.z * a;
