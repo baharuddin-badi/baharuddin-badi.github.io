@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena Pukul</title><meta name="description" content="Empat permainan gerak 3D untuk dua pemain di depan satu kamera: bola warna, bola angka, hitung satuan, dan pukul nyamuk.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://baharuddin-badi.github.io/arena-pukul/"><meta property="og:type" content="website"><meta property="og:url" content="https://baharuddin-badi.github.io/arena-pukul/"><meta property="og:title" content="Arena Pukul"><meta property="og:description" content="Empat permainan gerak 3D untuk dua pemain di depan satu kamera: bola warna, bola angka, hitung satuan, dan pukul nyamuk."><meta property="og:image" content="https://baharuddin-badi.github.io/arena-pukul/latar/pratinjau.jpg"><meta name="twitter:card" content="summary_large_image">
+<!-- Hanya boleh memuat berkas dari situs ini, sehingga gambar kamera tidak bisa dikirim ke tempat lain. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:">
+<link rel="preload" href="pustaka/grandstander-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kode/gaya.css">
+</head><body data-layar="menu">
+<canvas id="dunia"></canvas><canvas id="kanvas"></canvas>
+
+<section id="menu" class="layar"><div class="isi">
+  <h1>Arena Pukul</h1><p class="sub">Dua pemain, satu kamera, satu menit. Siapa yang paling banyak poinnya?</p>
+  <div class="games">
+    <button data-game="warna"><img src="latar/kartu-warna.jpg" alt=""><b>Bola Warna</b><span>Pukul warna yang diminta</span></button>
+    <button data-game="angka"><img src="latar/kartu-angka.jpg" alt=""><b>Bola Angka</b><span>Cari angkanya</span></button>
+    <button data-game="hitung"><img src="latar/kartu-hitung.jpg" alt=""><b>Hitung Satuan</b><span>Pukul jawabannya</span></button>
+    <button data-game="nyamuk"><img src="latar/kartu-nyamuk.jpg" alt=""><b>Pukul Nyamuk</b><span>Jangan kena kupu-kupu</span></button>
+  </div>
+  <div class="bawah"><button id="kam" class="utama">Nyalakan kamera</button><button id="juara" class="emas">🏆 Kejuaraan 4 ronde</button>
+    <div class="saklar" role="group" aria-label="Jumlah pemain"><button data-jumlah="1" aria-pressed="false">1 pemain</button><button data-jumlah="2" aria-pressed="true">2 pemain</button></div></div>
+  <p id="pesan" role="status"></p>
+  <p class="kecil">Beri ruang sekitar 2 meter dan singkirkan barang di sekitar anak. Gambar kamera diolah di perangkat ini, tidak direkam dan tidak dikirim. Tanpa kamera, pakai mouse atau sentuh bolanya. <a href="https://baharuddin-badi.github.io/">Baharuddin Science Hub</a></p>
+</div></section>
+
+<section id="hud">
+  <div class="papan p1"><small>Pemain 1</small><b id="s0">0</b><i id="r0"></i></div>
+  <div class="tengah"><div id="tugas"><span id="contoh"></span><b id="perintah"></b></div><div id="waktu"><span id="detik">60</span><div class="lajur"><i id="sisa"></i></div></div></div>
+  <div class="papan p2"><small>Pemain 2</small><b id="s1">0</b><i id="r1"></i></div>
+</section>
+<div id="besar" aria-live="assertive"></div>
+<section id="siap" class="layar"><div class="isi"><h2 id="judulSiap"></h2><p id="aturan"></p><div class="cek"><div id="c0"><b>Pemain 1</b><span></span></div><div id="c1"><b>Pemain 2</b><span></span></div></div><button id="paksa" class="utama">Mulai</button></div></section>
+<section id="hasil" class="layar"><div class="isi"><h2 id="pemenang"></h2><div class="skor"><div class="p1"><small>Pemain 1</small><b id="h0"></b></div><div class="p2"><small>Pemain 2</small><b id="h1"></b></div></div><p id="rinci"></p><div class="bawah"><button id="lagi" class="utama">Main lagi</button><button id="keMenu">Pilih permainan</button></div><p id="isyarat" class="kecil"></p></div></section>
+
+<div id="cermin"><video id="video" playsinline muted></video><canvas id="tanda"></canvas></div>
+<div id="alat"><button id="pulang" aria-label="Kembali ke menu">🏠</button><button id="bisu" aria-label="Matikan suara">🔊</button><button id="penuh" aria-label="Layar penuh">⛶</button></div>
+<div id="saran" role="status" hidden></div>
+<script type="module" src="kode/arena.js"></script></body></html>
