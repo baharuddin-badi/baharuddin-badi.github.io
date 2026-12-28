@@ -13,7 +13,7 @@ window.SITUS = {
   inisial: "BS",
   tagline: "Membuat sains mudah dipahami.",
   // Isi kontak di sini. Kosongkan bila belum mau ditampilkan.
-  email: "",          // contoh: "nama@domain.ac.id"
+  email: "baharuddin@staff.ubaya.ac.id",          // contoh: "nama@domain.ac.id"
   whatsapp: "",       // contoh: "6281234567890" (tanpa + dan spasi)
   instagram: "",      // contoh: "https://instagram.com/akun"
   youtube: "https://www.youtube.com/@baharuddinbadi",

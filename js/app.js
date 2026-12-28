@@ -35,9 +35,12 @@
     return null;
   };
   const kb = $("#kontakBtns");
+  const tab = a => a.via === "email" ? `data-toast="Kirim ke ${esc(S.email)}"` : 'target="_blank" rel="noopener"'; // aplikasi email tidak memerlukan tab baru
   const a1 = linkAkses("karya di " + S.nama);
+  if (a1 && a1.via === "email") a1.href = `mailto:${S.email}?subject=${encodeURIComponent("Pesan dari " + S.nama)}`;
   kb.innerHTML = a1
-    ? `<a class="btn" data-ev="kontak" href="${esc(a1.href)}" target="_blank" rel="noopener">Hubungi Kami →</a>`
+    ? `<a class="btn" data-ev="kontak" href="${esc(a1.href)}" ${tab(a1)}>${a1.via === "email" ? "Kirim email" : "Hubungi Kami →"}</a>` +
+      (S.email ? `<button class="btn" type="button" data-salin="${esc(S.email)}">Salin alamat</button><p class="alamat">${esc(S.email)}</p>` : "")
     : `<span class="btn" style="opacity:.7;cursor:default">Kontak segera tersedia</span>`;
   const sos = [["Instagram", S.instagram], ["YouTube", S.youtube], ["LinkedIn", S.linkedin]].filter(x => x[1]);
   $("#sosial").innerHTML = sos.length ? sos.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" data-ev="sosial">${n}</a>`).join("<br>") : "Segera hadir";
@@ -243,7 +246,7 @@
     $("#mActs").innerHTML =
       (bi ? `<button class="btn btn-acc" data-baca="0">📖 Mulai Membaca</button>` : "") +
       (p.tautan ? `<a class="btn btn-acc" data-ev="${p.jenis === "aplikasi" ? "buka_aplikasi" : "tonton"}" href="${esc(p.tautan)}" target="_blank" rel="noopener">${esc(p.tombol || "▶ Tonton")}</a>` : "") +
-      (p.terbuka ? "" : akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</a>`
+      (p.terbuka ? "" : akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" ${tab(akses)}>${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</a>`
              : `<button class="btn btn-dark" data-ev="minta_akses" data-toast="Kontak permintaan akses segera tersedia.">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</button>`) +
       `<button class="btn" style="background:var(--bg2)" data-ev="bagikan" data-share>Bagikan</button>`;
     modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
@@ -328,7 +331,8 @@
   function mintaAkses(p) {
     const a = linkAkses(p.judul);
     lacak("minta_akses", { item_id: p.id, dari: "pembaca" });
-    if (a) window.open(a.href, "_blank", "noopener"); else toast("Kontak permintaan kode segera tersedia.");
+    if (a && a.via === "email") { location.href = a.href; toast("Kirim ke " + S.email); }
+    else if (a) window.open(a.href, "_blank", "noopener"); else toast("Kontak permintaan kode segera tersedia.");
   }
   function baca(p, hal) { if (window.Pembaca) Pembaca.mulai(p, hal, mintaAkses); }
 
@@ -344,6 +348,8 @@
     if (go) { setFilter(go.dataset.go); if (go.tagName !== "A") $("#katalog").scrollIntoView(); lacak("pilih_kategori", { jenis: go.dataset.go }); }
     const ev = t.closest("[data-ev]");
     if (ev) lacak(ev.dataset.ev, { item_id: aktif ? aktif.id : "umum" });
+    const sl = t.closest("[data-salin]");
+    if (sl) navigator.clipboard.writeText(sl.dataset.salin).then(() => toast("Alamat email disalin"), () => toast(sl.dataset.salin));
     if (t.closest("[data-toast]")) toast(t.closest("[data-toast]").dataset.toast);
     if (t.closest("[data-share]") && aktif) {
       const url = location.origin + location.pathname + "#" + aktif.id;
