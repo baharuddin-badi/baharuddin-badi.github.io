@@ -5,9 +5,15 @@
   const EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && par.has("emu");
   if (!S.tanya && !EMU && !par.has("tanya")) return;
   $("#tanya").hidden = false; document.querySelectorAll("[data-tanya]").forEach(e => { e.hidden = false; });
-  if (location.hash === "#tanya") $("#tanya").scrollIntoView();
 
   const F = $("#fTanya"), galat = $("#tGalat"), V = "https://www.gstatic.com/firebasejs/10.14.1/firebase-";
+  // Tautan "Minta demo" dari web lain: /?demo=soca#tanya
+  if (par.get("demo") === "soca") {
+    $("#tanya h2").innerHTML = "Minta demo <em>SOCA Voice</em>";
+    $("#tanya h2 + p").textContent = "Lengkapi keterangan di bawah ini. Jadwal demo dikirim ke email Anda.";
+    F.topik.value = "soca"; F.isi.value = "Saya ingin meminta demo SOCA Voice.\nInstitusi: \nMata kuliah: \nPerkiraan jumlah peserta: ";
+  }
+  if (location.hash === "#tanya") { $("#tanya .reveal").classList.remove("reveal"); const ke = () => { $("#tanya").scrollIntoView({ behavior: "instant" }); dispatchEvent(new Event("scroll")); }; ke(); addEventListener("load", ke, { once: true }); }
   let siap;
   const sambung = () => siap ||= (async () => {
     const [A, U, D] = await Promise.all(["app", "auth", "firestore"].map(n => import(`${V}${n}.js`)));
