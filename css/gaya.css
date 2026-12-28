@@ -428,7 +428,8 @@ footer .logo{color:var(--ink);margin-bottom:14px}
 .kamajak p{line-height:1.65;margin-bottom:24px;max-width:52ch}
 .kamajak.balik{grid-template-columns:.85fr 1.15fr}
 @media (max-width:900px){.kamajak,.kamajak.balik{grid-template-columns:1fr;gap:26px}.kamajak.balik>a{order:-1}}
-@media (min-width:961px) and (max-width:1180px){.menu{gap:20px}}
+@media (min-width:961px) and (max-width:1260px){.menu{gap:20px}}
+@media (min-width:961px) and (max-width:1160px){.menu{gap:15px}.nav>.btn{display:none}} /* Kirim Naskah tetap ada di bagian kontak */
 
 /* panel Bertanya */
 #tanya[hidden],[data-tanya][hidden]{display:none}
