@@ -232,7 +232,9 @@
     const bi = window.Pembaca && Pembaca.info(p.id);
     $("#mPv").innerHTML = bi ? `<h5>Baca ${BACA.bebas} halaman pertama gratis</h5><div class="pvrow">${[0, 1, 2].map(i =>
       `<button data-baca="${i}" aria-label="Baca halaman ${i + 1}"><div class="im" style="background-image:url(assets/baca/${p.id}/p0${i + 1}.${BACA.ext || "jpg"})"></div></button>`).join("")}</div>` : "";
-    $("#mLock").innerHTML = p.jenis === "aplikasi"
+    $("#mLock").innerHTML = p.terbuka
+      ? `🔓 <span>${esc(p.terbuka)}</span>`
+      : p.jenis === "aplikasi"
       ? `🔒 <span>Aplikasi masih pra-rilis. Repositorinya privat dan aplikasinya dikunci sandi; akses diberikan melalui permintaan.</span>`
       : bi
       ? `🔓 <span>Halaman 1–${BACA.bebas} terbuka untuk semua. Halaman ${BACA.bebas + 1}–${bi.n} memerlukan <b>kode akses</b>.</span>`
@@ -241,7 +243,7 @@
     $("#mActs").innerHTML =
       (bi ? `<button class="btn btn-acc" data-baca="0">📖 Mulai Membaca</button>` : "") +
       (p.tautan ? `<a class="btn btn-acc" data-ev="${p.jenis === "aplikasi" ? "buka_aplikasi" : "tonton"}" href="${esc(p.tautan)}" target="_blank" rel="noopener">${esc(p.tombol || "▶ Tonton")}</a>` : "") +
-      (akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</a>`
+      (p.terbuka ? "" : akses ? `<a class="btn btn-dark" data-ev="minta_akses" href="${esc(akses.href)}" target="_blank" rel="noopener">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</a>`
              : `<button class="btn btn-dark" data-ev="minta_akses" data-toast="Kontak permintaan akses segera tersedia.">${bi ? "Minta Kode Akses" : "Minta Akses Lengkap"}</button>`) +
       `<button class="btn" style="background:var(--bg2)" data-ev="bagikan" data-share>Bagikan</button>`;
     modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");

@@ -163,13 +163,14 @@ window.KATALOG = [
     sub: "Mesin Python dengan opsi R/bibliometrix",
     penulis: "Baharuddin",
     tahun: "2026",
-    format: "Aplikasi web · v0.2 pra-rilis",
+    format: "Aplikasi web · online",
     seri: "Aplikasi Riset",
-    ringkas: "Aplikasi lokal untuk analisis bibliometrik: impor Scopus, WoS, PubMed dan RIS, pembersihan kata kunci, indikator kinerja, hukum Lotka, Bradford dan Price, proyeksi pertumbuhan, serta peta jaringan VOS, peta tematik, peta dunia dan laporan LaTeX. Antarmuka dwibahasa (Indonesia/Inggris). Masih pra-rilis: repositori privat dan dikunci sandi.",
+    ringkas: "Aplikasi online untuk analisis bibliometrik: impor Scopus, WoS, PubMed dan RIS, pembersihan kata kunci, indikator kinerja, hukum Lotka, Bradford dan Price, proyeksi pertumbuhan, serta peta jaringan VOS, peta tematik, peta dunia dan laporan LaTeX. Antarmuka dwibahasa (Indonesia/Inggris). Bisa dipakai tanpa membuat akun.",
     sampul: "assets/sampul/aplikasi-bibliometrika.jpg",
-    tautan: "https://github.com/baharuddin-badi/bibliometrika",
-    tombol: "Buka di GitHub",
-    akses: "Pra-rilis · repositori privat + sandi"
+    tautan: "https://bibliometrika.com/",
+    tombol: "Buka Bibliometrika",
+    akses: "Fitur dasar gratis",
+    terbuka: "Impor data, ringkasan, dan peta jaringan gratis. Menu lanjutan dibuka dengan kode berbayar."
   },
   {
     id: "aplikasi-soca-voice",
