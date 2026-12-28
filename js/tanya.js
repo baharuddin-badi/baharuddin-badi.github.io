@@ -18,7 +18,7 @@
     return { D, db, uid: u.uid };
   })().catch(e => { siap = null; throw e; });
 
-  const pesan = { nama: "Tulis nama Anda, minimal 2 huruf.", email: "Tulis alamat email yang lengkap, misalnya nama@contoh.com.", topik: "Pilih topiknya.", isi: "Tulis pertanyaannya, minimal 10 huruf." };
+  const pesan = { nama: "Tulis nama Anda, minimal 2 huruf.", email: "Tulis alamat email yang lengkap, misalnya nama@contoh.com.", topik: "Pilih topiknya.", isi: "Tulis pertanyaan atau permintaannya, minimal 10 huruf." };
   const sah = (n, v) => ({ nama: v.length >= 2, email: /^[^@\s<>,;?&]+@[^@\s<>,;?&]+\.[A-Za-z]{2,}$/.test(v), topik: !!v, isi: v.length >= 10 })[n];
   const tampilGalat = (t, email) => {
     galat.textContent = t; galat.hidden = !t;
@@ -32,7 +32,7 @@
     e.preventDefault(); tampilGalat("");
     const d = Object.fromEntries(["nama", "email", "topik", "isi"].map(n => [n, F[n].value.trim()])), salah = Object.keys(d).filter(n => !sah(n, d[n]));
     if (salah.length) { salah.forEach(n => F[n].setAttribute("aria-invalid", "true")); F[salah[0]].focus(); return tampilGalat(salah.map(n => pesan[n]).join(" ")); }
-    const c = nomor(); if (c.n > 2) return tampilGalat("Anda sudah mengirim 3 pertanyaan. Tunggu sekitar 5 menit untuk mengirim lagi.");
+    const c = nomor(); if (c.n > 2) return tampilGalat("Anda sudah mengirim 3 pesan. Tunggu sekitar 5 menit untuk mengirim lagi.");
     const b = F.querySelector("button"); b.disabled = true; b.textContent = "Mengirim";
     try {
       const { D, db, uid } = await sambung();
@@ -41,8 +41,8 @@
       try { localStorage.setItem("tanya", JSON.stringify({ w: c.w, n: c.n + 1 })); } catch { /* abaikan */ }
       $("#tEmail").textContent = d.email; F.hidden = true; $("#tOk").hidden = false; $("#tLagi").focus({ preventScroll: true });
       F.isi.value = ""; try { window.gtag && gtag("event", "kirim_pertanyaan", { topik: d.topik }); } catch { /* abaikan */ }
-    } catch (err) { console.warn("Pertanyaan belum terkirim:", err.code || err.message); tampilGalat("Pertanyaan belum terkirim. Tulisan Anda masih ada, coba tekan kirim lagi.", true); }
-    b.disabled = false; b.textContent = "Kirim pertanyaan";
+    } catch (err) { console.warn("Pertanyaan belum terkirim:", err.code || err.message); tampilGalat("Pesan belum terkirim. Tulisan Anda masih ada, coba tekan kirim lagi.", true); }
+    b.disabled = false; b.textContent = "Kirim";
   });
   $("#tLagi").onclick = () => { $("#tOk").hidden = true; F.hidden = false; F.topik.value = ""; F.topik.focus(); };
 })();

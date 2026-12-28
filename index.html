@@ -206,19 +206,19 @@
 
 <section id="tanya" hidden>
   <div class="wrap tanya reveal">
-    <div><h2>Punya <em>pertanyaan</em>?</h2>
-      <p>Tanyakan apa saja tentang materi, buku, video, atau aplikasi di sini. Jawabannya dikirim ke email Anda.</p></div>
+    <div><h2>Bertanya atau <em>minta kursus</em></h2>
+      <p>Tanyakan apa saja tentang materi, buku, video, atau aplikasi. Untuk kursus, tulis topik, jumlah peserta, dan perkiraan waktunya. Jawabannya dikirim ke email Anda.</p></div>
     <form id="fTanya" novalidate>
       <div class="dua">
         <label>Nama<input name="nama" autocomplete="name" minlength="2" maxlength="60" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
       </div>
-      <label>Topik<select name="topik" required><option value="">Pilih topik</option><option value="materi">Materi sains atau statistik</option><option value="buku">Buku dan komik</option><option value="video">Video dan kursus</option><option value="kuis">Kuis dan game</option><option value="bibliometrika">Bibliometrika</option><option value="soca">SOCA Voice</option><option value="lainnya">Lainnya</option></select></label>
-      <label>Pertanyaan<textarea name="isi" rows="5" minlength="10" maxlength="1500" required></textarea></label>
+      <label>Topik<select name="topik" required><option value="">Pilih topik</option><option value="kursus">Minta kursus atau pelatihan</option><option value="materi">Materi sains atau statistik</option><option value="buku">Buku dan komik</option><option value="video">Video pembelajaran</option><option value="kuis">Kuis dan game</option><option value="bibliometrika">Bibliometrika</option><option value="soca">SOCA Voice</option><option value="lainnya">Lainnya</option></select></label>
+      <label>Pertanyaan atau permintaan<textarea name="isi" rows="5" minlength="10" maxlength="1500" required></textarea></label>
       <p class="galat" id="tGalat" role="alert" hidden></p>
-      <div class="kaki"><button class="btn btn-acc" type="submit">Kirim pertanyaan</button><small>Nama dan email hanya dilihat pengelola, untuk membalas pertanyaan ini.</small></div>
+      <div class="kaki"><button class="btn btn-acc" type="submit">Kirim</button><small>Nama dan email hanya dilihat pengelola, untuk membalas pesan ini.</small></div>
     </form>
-    <div class="terkirim" id="tOk" role="status" hidden><h3>Pertanyaan terkirim.</h3><p>Balasannya akan masuk ke <b id="tEmail"></b>. Periksa juga folder spam.</p><button class="btn" type="button" id="tLagi">Tulis pertanyaan lain</button></div>
+    <div class="terkirim" id="tOk" role="status" hidden><h3>Pesan terkirim.</h3><p>Balasannya akan masuk ke <b id="tEmail"></b>. Periksa juga folder spam.</p><button class="btn" type="button" id="tLagi">Tulis pesan lain</button></div>
   </div>
 </section>
 
@@ -269,6 +269,6 @@
 <script src="js/baca.js?v=202612211700"></script>
 <script src="js/app.js?v=202612282200"></script>
 <script src="js/firebase-config.js?v=1"></script>
-<script src="js/tanya.js?v=202612282230"></script>
+<script src="js/tanya.js?v=202612282330"></script>
 </body>
 </html>

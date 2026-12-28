@@ -33,7 +33,7 @@ import {getFirestore, connectFirestoreEmulator, doc, getDoc, updateDoc, deleteDo
 
 const $ = s => document.querySelector(s), I = $("#isi"), BATAS = 300;
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const TOPIK = {materi: "Materi sains atau statistik", buku: "Buku dan komik", video: "Video dan kursus", kuis: "Kuis dan game", bibliometrika: "Bibliometrika", soca: "SOCA Voice", lainnya: "Lainnya"};
+const TOPIK = {kursus: "Minta kursus atau pelatihan", materi: "Materi sains atau statistik", buku: "Buku dan komik", video: "Video pembelajaran", kuis: "Kuis dan game", bibliometrika: "Bibliometrika", soca: "SOCA Voice", lainnya: "Lainnya"};
 const STATUS = {baru: "Baru", dijawab: "Dijawab", arsip: "Arsip"};
 const par = new URLSearchParams(location.search), EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && par.has("emu");
 const app = initializeApp(EMU ? {apiKey: "demo-key", projectId: "demo-bsh"} : window.FIREBASE_CONFIG), auth = getAuth(app), db = getFirestore(app);
@@ -59,7 +59,7 @@ function panel(u) {
   lepas = onSnapshot(query(collection(db, "pertanyaan"), orderBy("dibuat", "desc"), limit(BATAS)), s => { semua = s.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})})); gambar(); }, e => galat("Daftar belum bisa dibuka: " + e.message));
 }
 const galat = t => { const g = $("#gx"); if (g) { g.hidden = !t; g.textContent = t; } };
-const surat = p => `mailto:${encodeURIComponent(p.email).replace("%40", "@")}?subject=${encodeURIComponent("Jawaban pertanyaan Anda di Baharuddin Science Hub")}&body=${encodeURIComponent(`Halo ${p.nama},\n\n\n\nPertanyaan Anda:\n${p.isi.split("\n").map(b => "> " + b).join("\n")}\n`)}`;
+const surat = p => `mailto:${encodeURIComponent(p.email).replace("%40", "@")}?subject=${encodeURIComponent("Balasan pesan Anda di Baharuddin Science Hub")}&body=${encodeURIComponent(`Halo ${p.nama},\n\n\n\nPesan Anda:\n${p.isi.split("\n").map(b => "> " + b).join("\n")}\n`)}`;
 function gambar() {
   const n = s => semua.filter(p => p.status === s).length;
   $("#saring").innerHTML = Object.entries(STATUS).map(([s, t]) => `<button type="button" data-s="${s}" aria-pressed="${s === saring}">${t} ${n(s)}</button>`).join("");
