@@ -166,7 +166,7 @@ window.KATALOG = [
     format: "Aplikasi web · online",
     seri: "Aplikasi Riset",
     ringkas: "Aplikasi online untuk analisis bibliometrik: impor Scopus, WoS, PubMed dan RIS, pembersihan kata kunci, indikator kinerja, hukum Lotka, Bradford dan Price, proyeksi pertumbuhan, serta peta jaringan VOS, peta tematik, peta dunia dan laporan LaTeX. Antarmuka dwibahasa (Indonesia/Inggris). Bisa dipakai tanpa membuat akun.",
-    sampul: "assets/sampul/aplikasi-bibliometrika.jpg",
+    sampul: "assets/sampul/aplikasi-bibliometrika.jpg?v=2",
     tautan: "https://bibliometrika.com/",
     tombol: "Buka Bibliometrika",
     akses: "Fitur dasar gratis",
