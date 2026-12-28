@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Daftar pertanyaan · Baharuddin Science Hub</title>
+<link rel="icon" href="assets/ikon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kuis.css?v=1">
+<style>
+.adm{max-width:920px;margin:40px auto 80px}.adm h1{font-size:clamp(30px,4vw,42px)}
+.atas{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}.atas p,.redup{color:var(--muted);font-size:14.5px;line-height:1.55}.adm a{color:var(--brand);font-weight:600}
+.alat{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 8px}
+.saring{display:flex;gap:4px;flex-wrap:wrap}.saring button{border:0;background:transparent;border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;font-size:14.5px;color:var(--muted)}.saring button[aria-pressed=true]{background:var(--brand);color:#fff}
+.alat input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(30,77,59,.4);background:#fff;color:var(--ink)}
+.tny{border-top:1px solid var(--line);padding:24px 0}.tny .isi{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6;margin:10px 0 16px;max-width:68ch}
+.tny .dari{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}.tny .dari b{color:var(--ink)}
+.aksi{display:flex;justify-content:flex-start;margin:0;gap:8px;flex-wrap:wrap}.aksi>*{border:0;border-radius:10px;min-height:42px;padding:0 15px;font:700 14px/42px "Plus Jakarta Sans",sans-serif;background:var(--bg2);color:var(--ink);text-decoration:none}.aksi .utama{background:var(--brand);color:#fff}.aksi .hapus{background:transparent;color:#8A2F1C}
+.kosong{border-top:1px solid var(--line);padding:32px 0;color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.galat{color:#8A2F1C;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="./"><b>BS</b><span>Admin</span></a><a class="back" href="admin-kuis.html">Admin kuis</a></div></header>
+<main style="display:block"><div class="adm" id="isi" style="width:min(920px,92vw);margin:40px auto 80px;display:block"><p class="redup">Memuat…</p></div></main>
+<script src="js/firebase-config.js?v=1"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore, connectFirestoreEmulator, doc, getDoc, updateDoc, deleteDoc, collection, query, orderBy, limit, onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = s => document.querySelector(s), I = $("#isi"), BATAS = 300;
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const TOPIK = {materi: "Materi sains atau statistik", buku: "Buku dan komik", video: "Video dan kursus", kuis: "Kuis dan game", bibliometrika: "Bibliometrika", soca: "SOCA Voice", lainnya: "Lainnya"};
+const STATUS = {baru: "Baru", dijawab: "Dijawab", arsip: "Arsip"};
+const par = new URLSearchParams(location.search), EMU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && par.has("emu");
+const app = initializeApp(EMU ? {apiKey: "demo-key", projectId: "demo-bsh"} : window.FIREBASE_CONFIG), auth = getAuth(app), db = getFirestore(app);
+if (EMU) connectFirestoreEmulator(db, "127.0.0.1", 8080, {mockUserToken: {sub: par.get("emu") || "admin1"}});
+
+let semua = [], saring = "baru", cari = "", lepas = null;
+function masuk() {
+  I.innerHTML = `<h1>Daftar pertanyaan</h1><p class="redup" style="margin:12px 0 22px">Masuk dengan akun Google yang terdaftar sebagai admin.</p><button class="btn btn-brand" id="g">Masuk dengan Google</button><p class="galat" id="gx" role="alert"></p>`;
+  $("#g").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $("#gx").textContent = "Belum berhasil masuk: " + e.message; });
+}
+function bukanAdmin(u) {
+  I.innerHTML = `<h1>Akun ini belum terdaftar sebagai admin</h1><p class="redup" style="margin:12px 0 22px">Anda masuk sebagai ${esc(u.email || u.uid)}. Gunakan akun yang sama dengan Admin kuis.</p><button class="btn btn-brand" id="keluar">Ganti akun</button>`;
+  $("#keluar").onclick = () => signOut(auth);
+}
+function panel(u) {
+  I.innerHTML = `<div class="atas"><h1>Daftar pertanyaan</h1><p>${esc(u.email || "")} · <a href="#" id="keluar">Keluar</a></p></div>
+    <div class="alat"><div class="saring" id="saring" role="group" aria-label="Status"></div><input id="cari" type="search" placeholder="Cari nama, email, atau isi" aria-label="Cari pertanyaan"></div>
+    <p class="galat" id="gx" role="alert" hidden></p><div id="daftar"></div>`;
+  $("#keluar").onclick = e => { e.preventDefault(); signOut(auth); };
+  $("#cari").oninput = e => { cari = e.target.value.trim().toLowerCase(); gambar(); };
+  $("#saring").onclick = e => { const b = e.target.closest("button"); if (b) { saring = b.dataset.s; gambar(); } };
+  $("#daftar").onclick = aksi;
+  lepas = onSnapshot(query(collection(db, "pertanyaan"), orderBy("dibuat", "desc"), limit(BATAS)), s => { semua = s.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})})); gambar(); }, e => galat("Daftar belum bisa dibuka: " + e.message));
+}
+const galat = t => { const g = $("#gx"); if (g) { g.hidden = !t; g.textContent = t; } };
+const surat = p => `mailto:${encodeURIComponent(p.email).replace("%40", "@")}?subject=${encodeURIComponent("Jawaban pertanyaan Anda di Baharuddin Science Hub")}&body=${encodeURIComponent(`Halo ${p.nama},\n\n\n\nPertanyaan Anda:\n${p.isi.split("\n").map(b => "> " + b).join("\n")}\n`)}`;
+function gambar() {
+  const n = s => semua.filter(p => p.status === s).length;
+  $("#saring").innerHTML = Object.entries(STATUS).map(([s, t]) => `<button type="button" data-s="${s}" aria-pressed="${s === saring}">${t} ${n(s)}</button>`).join("");
+  const l = semua.filter(p => p.status === saring && (!cari || `${p.nama} ${p.email} ${p.isi} ${TOPIK[p.topik]}`.toLowerCase().includes(cari)));
+  $("#daftar").innerHTML = l.map(p => `<article class="tny"><div class="dari"><b>${esc(p.nama)}</b><span>${esc(p.email)}</span><span>${esc(TOPIK[p.topik] || p.topik)}</span><span>${p.dibuat ? p.dibuat.toDate().toLocaleString("id-ID", {dateStyle: "medium", timeStyle: "short"}) : ""}</span></div>
+    <p class="isi">${esc(p.isi)}</p><div class="aksi" data-id="${esc(p.id)}"><a class="utama" href="${esc(surat(p))}">Balas lewat email</a>${p.status !== "dijawab" ? `<button data-st="dijawab">Tandai dijawab</button>` : ""}${p.status !== "baru" ? `<button data-st="baru">Kembalikan ke Baru</button>` : ""}${p.status !== "arsip" ? `<button data-st="arsip">Arsipkan</button>` : ""}<button class="hapus" data-hapus>Hapus</button></div></article>`).join("")
+    || `<p class="kosong">${cari ? "Tidak ada pertanyaan yang cocok." : saring === "baru" ? "Belum ada pertanyaan baru." : "Belum ada pertanyaan di sini."}</p>`;
+  if (semua.length === BATAS) $("#daftar").insertAdjacentHTML("beforeend", `<p class="kosong">Menampilkan ${BATAS} pertanyaan terbaru.</p>`);
+}
+async function aksi(e) {
+  const b = e.target.closest("button"); if (!b) return;
+  const r = doc(db, "pertanyaan", b.parentElement.dataset.id); galat("");
+  if ("hapus" in b.dataset && !confirm("Hapus pertanyaan ini secara permanen?")) return;
+  b.disabled = true;
+  try { await ("hapus" in b.dataset ? deleteDoc(r) : updateDoc(r, {status: b.dataset.st})); } catch (x) { galat("Perubahan belum tersimpan: " + x.message); b.disabled = false; }
+}
+async function periksa(u) {
+  if (lepas) { lepas(); lepas = null; } semua = [];
+  if (!u || u.isAnonymous) return masuk();
+  try { (await getDoc(doc(db, "admin", u.uid))).exists() ? panel(u) : bukanAdmin(u); }
+  catch (e) { I.innerHTML = `<h1>Belum tersambung</h1><p class="redup" style="margin:12px 0">Periksa internet, lalu muat ulang halaman ini.</p><p class="galat">${esc(e.message)}</p>`; }
+}
+EMU ? periksa({uid: par.get("emu") || "admin1", email: "uji"}) : onAuthStateChanged(auth, periksa);
+</script>
+</body>
+</html>

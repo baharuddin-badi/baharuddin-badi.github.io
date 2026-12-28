@@ -18,6 +18,7 @@ window.SITUS = {
   instagram: "",      // contoh: "https://instagram.com/akun"
   youtube: "https://www.youtube.com/@baharuddinbadi",
   linkedin: "",
+  tanya: false,       // true = panel Bertanya tampil (aturan Firestore harus sudah dipasang)
   profil: "https://baharuddin-badi.github.io/profil/"
 };
 

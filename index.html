@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/gaya.css?v=202612282200">
+<link rel="stylesheet" href="css/gaya.css?v=202612282230">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -50,7 +50,7 @@
   <div class="wrap nav">
     <a class="logo" href="#"><b data-situs="inisial">BS</b><span data-situs="nama">Baharuddin Science Hub</span></a>
     <nav class="menu" id="menu">
-      <a href="#terbaru">Terbaru</a><a href="#video">Video</a><a href="kuis.html">Kuis</a><a href="kamera-molekuler/">Kamera</a><a href="#kategori">Kategori</a><a href="#katalog">Katalog</a><a href="#penulis">Penulis</a><a href="#kontak">Kontak</a>
+      <a href="#terbaru">Terbaru</a><a href="#video">Video</a><a href="kuis.html">Kuis</a><a href="kamera-molekuler/">Kamera</a><a href="#kategori">Kategori</a><a href="#katalog">Katalog</a><a href="#penulis">Penulis</a><a href="#tanya" data-tanya hidden>Tanya</a><a href="#kontak">Kontak</a>
     </nav>
     <a class="btn btn-acc" href="#kontak">Kirim Naskah</a>
     <button class="burger" id="burger" aria-label="Buka menu">☰</button>
@@ -204,6 +204,24 @@
   </div>
 </section>
 
+<section id="tanya" hidden>
+  <div class="wrap tanya reveal">
+    <div><h2>Punya <em>pertanyaan</em>?</h2>
+      <p>Tanyakan apa saja tentang materi, buku, video, atau aplikasi di sini. Jawabannya dikirim ke email Anda.</p></div>
+    <form id="fTanya" novalidate>
+      <div class="dua">
+        <label>Nama<input name="nama" autocomplete="name" minlength="2" maxlength="60" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      </div>
+      <label>Topik<select name="topik" required><option value="">Pilih topik</option><option value="materi">Materi sains atau statistik</option><option value="buku">Buku dan komik</option><option value="video">Video dan kursus</option><option value="kuis">Kuis dan game</option><option value="bibliometrika">Bibliometrika</option><option value="soca">SOCA Voice</option><option value="lainnya">Lainnya</option></select></label>
+      <label>Pertanyaan<textarea name="isi" rows="5" minlength="10" maxlength="1500" required></textarea></label>
+      <p class="galat" id="tGalat" role="alert" hidden></p>
+      <div class="kaki"><button class="btn btn-acc" type="submit">Kirim pertanyaan</button><small>Nama dan email hanya dilihat pengelola, untuk membalas pertanyaan ini.</small></div>
+    </form>
+    <div class="terkirim" id="tOk" role="status" hidden><h3>Pertanyaan terkirim.</h3><p>Balasannya akan masuk ke <b id="tEmail"></b>. Periksa juga folder spam.</p><button class="btn" type="button" id="tLagi">Tulis pertanyaan lain</button></div>
+  </div>
+</section>
+
 <div class="wrap" id="kontak">
   <div class="ctabox reveal">
     <div><h2>Ingin memakai karya ini di kelas, atau punya naskah?</h2>
@@ -246,9 +264,11 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="data/katalog.js?v=202612282200"></script>
+<script src="data/katalog.js?v=202612282230"></script>
 <script src="data/baca.js?v=202612211700"></script>
 <script src="js/baca.js?v=202612211700"></script>
 <script src="js/app.js?v=202612282200"></script>
+<script src="js/firebase-config.js?v=1"></script>
+<script src="js/tanya.js?v=202612282230"></script>
 </body>
 </html>
