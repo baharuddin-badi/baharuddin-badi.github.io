@@ -170,5 +170,20 @@ window.KATALOG = [
     tautan: "https://github.com/baharuddin-badi/bibliometrika",
     tombol: "Buka di GitHub",
     akses: "Pra-rilis · repositori privat + sandi"
+  },
+  {
+    id: "aplikasi-soca-voice",
+    jenis: "aplikasi",
+    judul: "SOCA Voice: Aplikasi Ujian Lisan",
+    sub: "Suara menjadi teks, konsep ditandai, nilai disahkan penguji",
+    penulis: "Baharuddin",
+    tahun: "2026",
+    format: "Aplikasi web · pra-rilis",
+    seri: "Aplikasi Pendidikan",
+    ringkas: "Aplikasi ujian lisan SOCA dengan layar peserta, penguji, dan Admin Center. Ucapan peserta tampil sebagai teks, konsep yang disebut ditandai, dan nilai sementara dihitung untuk dikoreksi lalu disahkan penguji. Dilengkapi analitik personal, analisis butir, dan teori respons butir. Situsnya memuat dua ebook: panduan penggunaan dan kelebihan aplikasi.",
+    sampul: "assets/sampul/aplikasi-soca-voice.jpg",
+    tautan: "https://baharuddin-badi.github.io/socavoice/",
+    tombol: "Buka situs",
+    akses: "Pra-rilis · situs dan ebook terbuka"
   }
 ];
