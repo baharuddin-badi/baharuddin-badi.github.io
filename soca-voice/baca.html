@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baca ebook SOCA Voice</title>
+<link rel="stylesheet" href="gaya.css">
+<style>
+html,body{height:100%}body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#e6e6eb;height:100dvh;overflow:hidden}
+.atas-baca,.bawah-baca{display:flex;align-items:center;gap:14px;padding:10px var(--sisi);background:#fff}.atas-baca{border-bottom:1px solid var(--garis)}.bawah-baca{border-top:1px solid var(--garis);justify-content:center;position:relative}.atas-baca h1{font-size:17px;letter-spacing:-.015em;line-height:1.3;font-weight:600;flex:1;min-width:0}.tbl{min-height:42px;padding:0 18px;font-size:15px}.tbl:disabled{opacity:.35;cursor:default}
+.strip{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:20px 0;outline-offset:-4px}.strip::before,.strip::after{content:'';flex:0 0 max(0px,calc(50vw - (100dvh - 180px)*.352))}.strip img{height:100%;width:auto;aspect-ratio:1400/1988;flex:none;scroll-snap-align:center;background:#fff;box-shadow:0 3px 14px rgba(20,16,50,.16)}
+.ke{min-width:7.5em;text-align:center;font-variant-numeric:tabular-nums;color:var(--redup)}.bawah-baca small{position:absolute;right:16px;font-size:11px;line-height:1.35;color:var(--redup);text-align:right}
+@media(max-width:900px){.bawah-baca{flex-wrap:wrap;gap:8px}.ke{min-width:5.6em;font-size:15px}.bawah-baca .tbl{padding:0 14px}.bawah-baca small{position:static;flex-basis:100%;text-align:right}}
+@media(max-aspect-ratio:4/5){.strip{align-items:center}.strip::before,.strip::after{flex-basis:0}.strip img{height:auto;max-height:100%;width:calc(100vw - 32px);object-fit:contain}.strip{padding-inline:16px}}
+</style>
+</head>
+<body>
+<header class="atas-baca"><a class="tbl muda" href="./#ebook">Kembali</a><h1 id="judul"></h1></header>
+<div class="strip" id="strip" tabindex="0" role="region" aria-label="Halaman ebook"></div>
+<div class="bawah-baca"><button class="tbl muda" id="mundur" type="button">Sebelumnya</button><span class="ke" id="ke" aria-live="polite"></span><button class="tbl" id="maju" type="button">Berikutnya</button><small>Copyright PT. Saintifika Insani Berdaya Utama, Indonesia<br>Surabaya, 60117</small></div>
+<script src="baca.js"></script>
+</body></html>
