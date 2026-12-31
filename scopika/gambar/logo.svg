@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Scopika 3">
+<!-- Kaca pembesar dari tiga busur: seleksi, tema, bukti. Busur emas = temuan. -->
+<defs>
+ <linearGradient id="bg" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#c23a62"/><stop offset=".5" stop-color="#8f1f42"/><stop offset="1" stop-color="#560f26"/></linearGradient>
+ <linearGradient id="emas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a6"/><stop offset="1" stop-color="#f0a93c"/></linearGradient>
+ <linearGradient id="atas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="kilau" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <clipPath id="ubin"><path d="M32 0C56 0 64 8 64 32S56 64 32 64 0 56 0 32 8 0 32 0Z"/></clipPath>
+</defs>
+<style>
+ .putar{transform-origin:28.5px 28.5px;animation:putar 12s cubic-bezier(.65,0,.35,1) infinite}
+ .denyut{transform-origin:28.5px 28.5px;animation:denyut 4s ease-in-out infinite}
+ .kilau{animation:kilau 6s cubic-bezier(.4,0,.2,1) infinite}
+ @keyframes putar{0%,8%{transform:rotate(0)}33%,41%{transform:rotate(120deg)}66%,74%{transform:rotate(240deg)}100%{transform:rotate(360deg)}}
+ @keyframes denyut{50%{transform:scale(1.15)}}
+ @keyframes kilau{0%,60%{transform:translateX(-60px) skewX(-20deg)}100%{transform:translateX(95px) skewX(-20deg)}}
+ @media (prefers-reduced-motion:reduce){.putar,.denyut,.kilau{animation:none}.kilau{display:none}}
+</style>
+<g clip-path="url(#ubin)">
+ <rect width="64" height="64" fill="url(#bg)"/>
+ <rect width="64" height="64" fill="url(#atas)"/>
+ <path d="M45.2 45.2 50.8 50.8" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/>
+ <g class="putar" fill="none" stroke-width="5.6" stroke-linecap="round">
+  <circle cx="28.5" cy="28.5" r="15" pathLength="120" stroke="#fff" stroke-dasharray="26 94" stroke-dashoffset="-7"/>
+  <circle cx="28.5" cy="28.5" r="15" pathLength="120" stroke="#fff" stroke-opacity=".62" stroke-dasharray="26 94" stroke-dashoffset="-47"/>
+  <circle cx="28.5" cy="28.5" r="15" pathLength="120" stroke="url(#emas)" stroke-dasharray="26 94" stroke-dashoffset="-87"/>
+ </g>
+ <circle class="denyut" cx="28.5" cy="28.5" r="4.4" fill="url(#emas)"/>
+ <rect class="kilau" y="-10" width="20" height="84" fill="url(#kilau)"/>
+</g>
+</svg>
