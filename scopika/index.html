@@ -2,7 +2,7 @@
 <title>Scopika 3 · Scoping review, dari pertanyaan sampai naskah</title>
 <meta name="description" content="Aplikasi scoping review: skrining, pengodean, peta kesenjangan, dan draf naskah. Dibuka dengan kode akses.">
 <link rel="icon" href="gambar/logo.svg">
-<link rel="canonical" href="https://baharuddin-badi.github.io/scopika/"><meta property="og:type" content="website"><meta property="og:url" content="https://baharuddin-badi.github.io/scopika/"><meta property="og:title" content="Scopika 3: scoping review, dari pertanyaan sampai naskah"><meta property="og:description" content="Lima fitur unggulan dan tiga buku pendamping. Aplikasinya dibuka dengan kode akses."><meta property="og:image" content="https://baharuddin-badi.github.io/scopika/gambar/pratinjau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baharuddin-badi.github.io/scopika/"><meta property="og:type" content="website"><meta property="og:url" content="https://baharuddin-badi.github.io/scopika/"><meta property="og:title" content="Scopika 3: scoping review, dari pertanyaan sampai naskah"><meta property="og:description" content="Lima fitur unggulan dan delapan buku pendamping. Aplikasinya dibuka dengan kode akses."><meta property="og:image" content="https://baharuddin-badi.github.io/scopika/gambar/pratinjau.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--m:#8b1e3f;--mt:#6d1530;--u:#45204d;--t:#1f8f84;--k:#d9942b;--p:#cf6384;--tinta:#241a1f;--redup:#6b5f65;--garis:#e8dfe3;--lunak:#faf5f7}
 *{box-sizing:border-box;margin:0}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -33,7 +33,7 @@ svg text{font-family:inherit;fill:var(--tinta)}
 .kr{animation:kr 1.5s .5s both ease-in-out}@keyframes kr{from{transform:translate(150px,120px)}}
 .nd{animation:nd 2.4s infinite ease-in-out;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}@keyframes nd{50%{transform:scale(1.09)}}
 .buku{padding:64px 0 30px}.buku>h2{font-size:clamp(25px,3vw,34px)}.buku>p{color:var(--redup);margin-top:8px;max-width:60ch}
-.rak{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px;text-align:center}
+.rak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 14px;margin-top:26px;text-align:center}
 .pg{height:360px;display:grid;place-items:center;perspective:1300px;cursor:grab;touch-action:pan-y;user-select:none;position:relative}.pg:active{cursor:grabbing}
 .bd{--w:210px;--h:298px;--t:24px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(var(--y,28deg))}
 .bd>*{position:absolute;top:0;left:0;width:100%;height:100%;backface-visibility:hidden}.bd img{border-radius:2px 4px 4px 2px;pointer-events:none}
@@ -44,8 +44,9 @@ svg text{font-family:inherit;fill:var(--tinta)}
 .bd .at{height:calc(var(--t) - 2px);top:calc((var(--h) - var(--t))/2 + 1px);width:98%;transform:rotateX(90deg) translateZ(calc(var(--h)/2 - 3px));background:repeating-linear-gradient(0deg,#fbf9f3 0 1px,#dcd7ca 1px 2px)}
 .by{position:absolute;bottom:8px;width:200px;height:22px;border-radius:50%;background:rgba(60,15,35,.4);filter:blur(14px)}
 .rak h3{font-size:18px}.rak p{font-size:14.5px;color:var(--redup);max-width:30ch;margin:4px auto 0}
+@media(max-width:560px){.pg{height:235px}.bd{--w:132px;--h:187px;--t:16px}.by{width:126px}.pu span{font-size:8px}.rak h3{font-size:15px}.rak p{font-size:13px}}
 footer{border-top:1px solid var(--garis);margin-top:44px;padding:22px 0 34px;font-size:13.5px;color:var(--redup);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
-@media(max-width:900px){.pentas{grid-template-columns:minmax(0,1fr);padding:12px}.layar{min-height:0;order:-1}.jeda{position:static;margin-left:6px}.rak{grid-template-columns:1fr;gap:34px}.daftar button{padding:11px 14px}}
+@media(max-width:900px){.pentas{grid-template-columns:minmax(0,1fr);padding:12px}.layar{min-height:0;order:-1}.jeda{position:static;margin-left:6px}.rak{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.daftar button{padding:11px 14px}}
 @media(max-width:560px){nav .tbl{display:none}.layar{padding:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -64,7 +65,7 @@ const diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=()=>({judul:_('Scoping review, dari pertanyaan sampai naskah.','Scoping reviews, from question to manuscript.'),
  ringkas:_('Scopika 3 memandu pencarian, skrining, pengodean, dan penulisan dalam satu aplikasi.','Scopika 3 guides searching, screening, coding and writing in one app.'),
  ket:_('Gambar memakai angka dari proyek simulasi fruktosa dan obesitas. Datanya belum diverifikasi ahli.','The figures use numbers from a simulated project on fructose and obesity. The data have not been verified by an expert.'),
- bukuJ:_('Tiga buku pendamping.','Three companion books.'),bukuP:_('Dibaca dan diunduh di dalam aplikasi. Geser sampulnya untuk memutar buku.','Read and download them inside the app (in Indonesian). Drag a cover to turn the book.'),
+ bukuJ:_('Delapan buku pendamping.','Eight companion books.'),bukuP:_('Dibaca dan diunduh di dalam aplikasi. Geser sampulnya untuk memutar buku.','Read and download them inside the app (in Indonesian). Drag a cover to turn the book.'),
  kaki:_('Aplikasi dan datanya privat. Dibuka dengan kode akses.','The app and its data are private. An access code is required.')});
 const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.u||14}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?`font-weight="${o.b}"`:''} ${o.c?`style="fill:${o.c}"`:''}>${s}</text>`;
 const G=(d,s,k='mn')=>`<g class="${k}" style="--d:${d}s">${s}</g>`, svg=(s,l)=>`<svg class="g" viewBox="0 0 640 410" role="img" aria-label="${l}">${s}</svg>`;
@@ -108,8 +109,8 @@ function tombol(){$('#pentas').classList.toggle('jalan',!henti); $('#jeda').inne
 function tulis(){document.documentElement.lang=en?'en':'id'; const x=T(); document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]); $('#bhs').textContent=en?'Bahasa Indonesia':'English'; document.title='Scopika 3 · '+x.judul.replace(/\.$/,'');
  const b=$('#buka'),g='<svg viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="currentColor"/></svg>'; b.innerHTML=g+(ALAMAT?_('Buka dengan kode akses','Open with an access code'):_('Segera dibuka, dengan kode akses','Opening soon, with an access code')); if(ALAMAT) b.href=ALAMAT; else b.setAttribute('aria-disabled','true');
  $('#daftar').innerHTML=FITUR.map((f,i)=>`<button role="tab" aria-controls="layar" data-i="${i}"><h2>${f.n[+en]}</h2><p><span>${f.k[+en]}</span></p><i></i></button>`).join('');
- const J=[['aplikasi','Buku Aplikasi',35,'#791633',_('Cara memakai tiap tahap','How to use each stage')],['fitur','Buku Fitur',44,'#45214f',_('Linimasa, 12 analitik, ScR-Biblio','Timeline, 12 analytics, ScR-Biblio')],['analisis','Buku Analisis',28,'#1f4f53',_('Cara membaca hasil analisis','How to read the results')]];
- $('#rak').innerHTML=J.map(([k,n,h,c,d],i)=>`<div><div class="pg" data-m="${i}"><div class="by"></div><div class="bd" style="--c:${c}"><img class="dp" src="gambar/sampul-${k}.jpg" alt="${_('Sampul','Cover of')} ${n}" draggable="false"><img class="bl" src="gambar/belakang-${k}.jpg" alt="" draggable="false"><div class="pu"><span>Scopika 3 · ${n}</span></div><div class="kt"></div><div class="at"></div></div></div><h3>${n}</h3><p>${d}. ${h} ${_('halaman','pages')}.</p></div>`).join('');
+ const J=[['aplikasi','Buku Aplikasi',35,'#7a1734',_('Cara memakai tiap tahap','How to use each stage')],['fitur','Buku Fitur',44,'#45224f',_('Linimasa, 12 analitik, ScR-Biblio','Timeline, 12 analytics, ScR-Biblio')],['analisis','Buku Analisis',27,'#1f4e54',_('Cara membaca hasil analisis','How to read the results')],['lanjut','More Advanced Analytic Features',22,'#1f3a63',_('Prediksi skrining dan pemandu kode','Screening prediction and coding guide')],['visual','Advanced Visualization',30,'#7d431a',_('Memilih dan membaca grafik','Choosing and reading charts')],['panduan','How to Use Advanced Analytics',23,'#2c5638',_('Urutan kerja langkah demi langkah','A step-by-step workflow')],['tim','Panduan Fitur dan Fungsi Panel Lead dan Penelaah',17,'#14607e',_('Kerja tim dengan ID proyek','Teamwork with project IDs'),'Panel Lead dan Penelaah'],['integritas','Anonim Review dan Integritas',16,'#3a3f4a',_('Penilaian mandiri dan pelaporan jujur','Independent review, honest reporting')]];
+ $('#rak').innerHTML=J.map(([k,n,h,c,d,p],i)=>`<div><div class="pg" data-m="${i}"><div class="by"></div><div class="bd" style="--c:${c}"><img class="dp" src="gambar/sampul-${k}.jpg" alt="${_('Sampul','Cover of')} ${n}" draggable="false"><img class="bl" src="gambar/belakang-${k}.jpg" alt="" draggable="false"><div class="pu"><span>${p||n}</span></div><div class="kt"></div><div class="at"></div></div></div><h3>${n}</h3><p>${d}. ${h} ${_('halaman','pages')}.</p></div>`).join('');
  document.querySelectorAll('.pg').forEach(putar); tombol(); pilih(kini)}
 const BK=new Set;
 function putar(p){const b=p.querySelector('.bd'),o={b,y:0,x:null,s:performance.now()+p.dataset.m*900,g:0}; BK.add(o); b.style.setProperty('--y',(24+p.dataset.m*4)+'deg');
